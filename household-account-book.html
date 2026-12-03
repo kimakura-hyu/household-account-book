@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>家計簿(サンプル)</title>
+<title>家計簿</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -183,7 +183,7 @@ select{-webkit-appearance:none;appearance:none;text-overflow:ellipsis;font-size:
 <script>
 (function(){
 'use strict';
-const KEY='kakeibo-sample-v2';
+const KEY='kakeibo-state-v1';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>(n<0?'−':'')+'¥'+Math.abs(Math.round(n)).toLocaleString('ja-JP');
@@ -198,73 +198,16 @@ const SERIES=['--s1','--s2','--s3','--s4','--s5','--s6','--s7'];
 
 /* ---------- demo / state ---------- */
 function demo(){
-  let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
-  const R=(a,b,step)=>Math.round((a+rnd()*(b-a))/(step||10))*(step||10);
-  const now=new Date(),ym0=now.getFullYear()+'-'+pad(now.getMonth()+1),today=todayStr();
-  const s={v:1,rev:0,samplePurged:true,
+  return {v:1,rev:0,
     settings:{
       incomeCats:['給与','副収入','その他収入','調整'],
-      expenseCats:['住居費','食費','外食費','光熱費','通信費','日用品','交通費','娯楽','被服費','医療費','その他'],
+      expenseCats:['食費','住居費','光熱費','通信費','日用品','外食費','交通費','娯楽','被服費','医療費','その他'],
       cashless:[{id:'c0',name:'PayPay',point:'PayPayポイント'},{id:'c1',name:'Suica',point:''}],
-      banks:[{id:'bank',name:'メイン口座'},{id:'b2',name:'貯蓄口座'}],
-      cards:[{id:'card',name:'クレジットカード',payFrom:'bank'}],
-      brokers:[{id:'s1',name:'証券口座'}]},
-    budgets:{'食費':40000,'外食費':15000,'娯楽':10000,'日用品':8000,'交通費':8000},
-    fixed:[
-      {id:'f1',name:'家賃',amount:60000,day:1,auto:true,kind:'expense',cat:'住居費',src:'bank'},
-      {id:'f2',name:'スマホ代',amount:3200,day:10,auto:true,kind:'expense',cat:'通信費',src:'card'},
-      {id:'f3',name:'動画配信',amount:990,day:15,auto:true,kind:'expense',cat:'娯楽',src:'card'},
-      {id:'f4',name:'給与',amount:250000,day:25,auto:true,kind:'income',cat:'給与',src:'bank'}],
-    paid:{},memos:{},opening:{},tx:[],recDone:{},quick:[
-      {id:'q1',label:'コンビニ',kind:'expense',cat:'食費',src:'c0',amount:600,memo:'コンビニ'},
-      {id:'q4',label:'カフェ',kind:'expense',cat:'外食費',src:'c0',amount:520,memo:'カフェ'},
-      {id:'q5',label:'スーパー',kind:'expense',cat:'食費',src:'card',amount:3000,memo:'スーパー'},
-      {id:'q6',label:'映画',kind:'expense',cat:'娯楽',src:'card',amount:1900,memo:'映画'},
-      {id:'q7',label:'ドラッグストア',kind:'expense',cat:'日用品',src:'card',amount:0,memo:'ドラッグストア'}],
-    readings:[]};
-  const push=(date,kind,cat,src,amount,memo,extra)=>s.tx.push(Object.assign({id:uid(),date,kind,cat,src,amount,memo,checked:false},extra||{}));
-  for(let k=2;k>=0;k--){
-    const ym=addMonth(ym0,-k),last=new Date(Number(ym.slice(0,4)),Number(ym.slice(5)),0).getDate();
-    const upto=last;
-    const on=d=>d<=upto,D=d=>ym+'-'+pad(Math.min(d,last));
-    s.fixed.forEach(f=>{if(on(Math.min(f.day,last))){push(D(f.day),f.kind,f.cat,f.src,f.amount,f.name,{recId:f.id});(s.recDone[ym]=s.recDone[ym]||{})[f.id]=true}});
-    for(let d=2;d<=upto;d+=3){
-      push(D(d),'expense','食費',['cash','c0','card'][d%3],R(900,4200),['スーパー','食料品','ドラッグストア'][d%3]);
-      if(d%2===0)push(D(d+1),'expense','外食費',['c0','card','cash'][d%3],R(500,2200),['カフェ','夕食','夕食'][d%3]);
-    }
-    if(on(6))push(D(6),'expense','日用品','card',R(1500,4500),'洗剤・日用品');
-        if(on(12))push(D(12),'transfer','','',3000,'Suicaチャージ',{from:'bank',to:'c1'});
-    if(on(18))push(D(18),'expense','娯楽','card',R(1500,6000),'映画・本');
-    if(on(20))push(D(20),'expense','被服費','card',R(3000,9000),'衣類');
-    if(on(26))push(D(26),'transfer','','',30000,'積立',{from:'bank',to:'s1'});
-    if(on(8))push(D(8),'transfer','','',10000,'現金を引き出し',{from:'bank',to:'cash'});
-    if(on(4))push(D(4),'point','','',R(60,240),'ポイント付与',{to:'c0'});
-    // utilities
-    const eq=R(180,320,5),gq=R(8,28,1),wq=R(8,14,1);
-    if(on(20)){
-      s.readings.push({id:'ue'+k,meterId:'m_elec',date:D(20),qty:eq,cost:Math.round(eq*31),odo:0,memo:''});
-      s.readings.push({id:'ug'+k,meterId:'m_gas',date:D(21),qty:gq,cost:Math.round(gq*170+1100),odo:0,memo:''});
-      s.readings.push({id:'uw'+k,meterId:'m_water',date:D(22),qty:wq,cost:Math.round(wq*210+900),odo:0,memo:''});
-      push(D(20),'expense','光熱費','bank',Math.round(eq*31)+Math.round(gq*170+1100)+Math.round(wq*210+900),'電気・ガス・水道');
-    }
-    if(on(5)){const q=R(24,36,1);s.readings.push({id:'uf'+k+'a',meterId:'m_fuel',date:D(5),qty:q,cost:q*172,odo:41200+(2-k)*900,memo:''})}
-    if(on(19)){const q=R(22,34,1);s.readings.push({id:'uf'+k+'b',meterId:'m_fuel',date:D(19),qty:q,cost:q*172,odo:41650+(2-k)*900,memo:''})}
-    if(k>0)push(D(1),'income','副収入','bank',R(5000,15000,500),'フリマ売上');
-  }
-  s.items=[
-    {id:'i1',name:'洗濯洗剤',spec:'詰め替え',store:'ドラッグストア',unit:'g',target:0.5,days:40,regPrice:598,cat:'日用品'},
-    {id:'i2',name:'トイレットペーパー',spec:'ダブル',store:'スーパー',unit:'ロール',target:35,days:25,regPrice:480,cat:'日用品'}];
-  s.buys=[
-    {id:'b1',itemId:'i1',date:addMonth(ym0,-1)+'-10',store:'ドラッグストア',paid:478,qty:900,point:24},
-    {id:'b2',itemId:'i1',date:addMonth(ym0,-2)+'-12',store:'スーパー',paid:520,qty:900,point:0},
-    {id:'b3',itemId:'i2',date:addMonth(ym0,-1)+'-18',store:'スーパー',paid:398,qty:12,point:0}];
-  s.prices=[];
-  s.shop=[{id:'sh1',name:'牛乳',done:false},{id:'sh2',name:'卵',done:false},{id:'sh3',name:'食パン',done:true}];
-  s.goals=[
-    {id:'g1',name:'旅行',target:200000,due:addMonth(ym0,8),link:'',base:50000,logs:[{id:'l1',date:addMonth(ym0,-1)+'-25',amount:30000},{id:'l2',date:ym0+'-01',amount:20000}]},
-    {id:'g2',name:'非常用の貯金',target:500000,due:'',link:'b2',base:0,logs:[]}];
-  s.opening[addMonth(ym0,-2)]={cash:12000,bank:180000,b2:300000,c0:3000,c1:2000,s1:0};
-  return s;
+      banks:[{id:'bank',name:'口座'}],cards:[{id:'card',name:'カード',payFrom:'bank'}],brokers:[]},
+    budgets:{'食費':40000,'外食費':15000,'娯楽':10000,'日用品':8000},
+    fixed:[{id:'f1',name:'家賃',amount:60000},{id:'f2',name:'通信費',amount:3200},{id:'f3',name:'光熱費',amount:9000}],
+    subs:[],
+    paid:{}, memos:{}, opening:{}, tx:[], recurring:[], recDone:{}, quick:[], readings:[]};
 }
 let S=null;
 const SAMPLE=['2026-11-01|expense|60000|11月分家賃','2026-11-05|income|240000|11月給与','2026-11-07|expense|6280|スーパー','2026-11-12|expense|1480|ランチ','2026-11-15|transfer|20000|現金を引き出し','2026-11-18|expense|2350|洗剤・ティッシュ','2026-11-22|expense|8800|冬用コート','2026-11-25|transfer|5000|PayPayチャージ','2026-11-27|expense|8700|電気・ガス','2026-12-01|expense|60000|12月分家賃','2026-12-01|expense|3920|スーパー','2026-12-01|expense|640|電車','2026-12-01|point|120|ポイント付与'];
