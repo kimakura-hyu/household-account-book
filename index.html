@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>家計簿</title>
+<title>家計簿(サンプル)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -86,7 +86,11 @@ tr.tot td{background:var(--grey-head);font-weight:700}
 .igrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;margin-bottom:8px}.ist{font-size:13px;font-variant-numeric:tabular-nums}.ist .muted{font-size:11px}
 .ichip{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;margin-bottom:12px;margin-top:2px}.ichip.ok{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}.ichip.ng{background:var(--head);color:var(--text-2)}
 .cprow{border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px;background:var(--surface-2)}.cphead{display:flex;gap:6px;align-items:center}.cphead input{flex:1;min-width:0;font-weight:700}.cpres{margin-top:8px}
-.isec{border-top:1px solid var(--line);padding:12px 0}.isech{font-weight:700;font-size:14px}
+.isec{border-top:1px solid var(--line);padding:12px 0}.itabbody>.isec{border-top:0}
+.itabs{display:flex;gap:4px;margin:10px 14px 0;padding:3px;background:var(--grey-head);border-radius:10px}.itab{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:12px;padding:8px 0;overflow:hidden;text-overflow:ellipsis;border-radius:8px;color:var(--text-2);cursor:pointer;white-space:nowrap}.itab.on{background:var(--surface);color:var(--text);font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.itag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:99px;font-size:11px;font-weight:700;background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent);vertical-align:1px}
+.iaddbtn{width:100%;margin-bottom:10px}
+.krow{border-top:1px solid var(--line)}.khead{display:flex;align-items:center;gap:10px;width:100%;padding:12px 0;background:none;border:0;font:inherit;color:var(--text);text-align:left;cursor:pointer}.khead .kn{min-width:0;flex:1}.ksub{font-size:12px;line-height:1.5;color:var(--text-2);overflow-wrap:anywhere}.kmemo{margin-top:2px}.kamt{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}.kamt small{font-size:11px;font-weight:500;color:var(--text-2)}.kedit{padding:0 0 12px}.ksum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:8px}.ksum>div{background:var(--grey-head);border-radius:10px;padding:10px 12px}.ksum b{display:block;font-size:20px;font-variant-numeric:tabular-nums}.ksum small{font-size:11px;color:var(--text-2);font-weight:500}.itag.bad{background:var(--grey-head);color:var(--text-2)}.itag.okk{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}.shoplinks{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 2px}.shoplinks .lbl{font-size:12px;color:var(--text-2);margin-right:2px}.prtag2{font-size:10px;font-weight:700;color:var(--text-2);border:1px solid var(--line);border-radius:4px;padding:0 5px;line-height:16px}.afcard .afn{font-size:12px;line-height:1.7;color:var(--text-2)}.shoplinks a{display:inline-flex;align-items:center;min-height:34px;padding:0 12px;border:1px solid var(--line);border-radius:99px;background:var(--surface-2);color:var(--text);font-size:13px;font-weight:600;text-decoration:none}.ithumb{flex:none;width:52px;height:52px;border-radius:10px;object-fit:cover;background:var(--grey-head);border:1px solid var(--line)}.ihead .lead{display:flex;align-items:center;gap:10px;min-width:0;flex:1}.iphoto{display:block;width:100%;max-height:220px;object-fit:contain;border-radius:10px;background:var(--grey-head);border:1px solid var(--line);margin:6px 0}.iphrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:4px}.iphrow .ocrbtn{cursor:pointer}.ihelp{margin-top:6px;font-size:12px;line-height:1.6}.isech{font-weight:700;font-size:14px}
 .ckres{margin-top:8px;min-height:36px}.ckres .ichip{margin-left:0;margin-right:0;margin-bottom:0;margin-top:4px}
 .hrow{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}.hrow .muted{font-size:12px}
 .voicebox{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
@@ -149,6 +153,18 @@ select{-webkit-appearance:none;appearance:none;text-overflow:ellipsis;font-size:
 .budrow2{margin-bottom:14px}.budrow2 .bt{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px}.budrow2 .bn{font-weight:600}.budrow2 .bl{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}.budrow2 .bl small{font-size:11px;font-weight:500;color:var(--text-2)}.budrow2 .bs{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:11px;color:var(--text-2);margin-top:4px}
 .bl.warn,.bs .warn{color:var(--s2)}.bl.over,.bs .over{color:var(--bad);font-weight:600}.budrow2 .bar i,.fxsum .bar i.ok{background:var(--s3)}.bar i.warn{background:var(--s2)!important}.bar i.over{background:var(--bad)!important}
 .budrow{margin-bottom:10px}
+.imemo{margin-top:4px;padding:4px 8px;border-radius:6px;background:var(--grey-head);font-size:12px;line-height:1.5;color:var(--text-2);white-space:pre-wrap;overflow-wrap:anywhere}
+textarea[data-if=memo],textarea[data-ch=i-memo]{width:100%;resize:vertical;font:inherit}
+.iprice{margin-left:auto;padding-left:8px;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}.qprice{color:var(--text-2);font-size:12px;font-variant-numeric:tabular-nums}
+.shprog{display:flex;align-items:center;gap:10px;margin:2px 0 8px;font-size:12px;color:var(--text-2)}.shbar{flex:1;height:8px;border-radius:99px;background:var(--grey-head);overflow:hidden}.shbar i{display:block;height:100%;border-radius:99px;background:var(--s3)}
+.shsteps{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:0 0 10px;font-size:12px;color:var(--text-2)}.shsteps b{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-right:4px;border-radius:50%;background:var(--accent);color:var(--surface);font-size:11px}
+.shh{display:flex;align-items:center;gap:8px;margin:16px 0 2px;font-size:13px;font-weight:700}.shh b{font-size:12px;font-weight:600;background:var(--grey-head);color:var(--text-2);border-radius:99px;padding:0 8px}.shh.done{color:var(--text-2)}
+.shempty{text-align:center;padding:18px 8px;line-height:1.7}.shei{font-size:30px}.shok{margin:10px 0;padding:10px 12px;border-radius:10px;background:var(--bg-success,var(--grey-head));font-size:13px}
+.shrow{min-height:50px;grid-template-columns:auto minmax(0,1fr) auto}.shrow input[type=checkbox]{width:26px;height:26px}.shrow .shname{font-size:16px}.iconbtn.shgo{border-color:var(--accent);color:var(--accent);font-weight:600}
+
+.note{margin:0;padding-left:1.2em;font-size:13px;line-height:1.8;color:var(--text-2)}.note li{margin-bottom:2px}.hist{margin-top:10px;font-size:13px;color:var(--text-2)}.hist summary{cursor:pointer;padding:4px 0}.histbody{margin:4px 0 0;line-height:1.7}.copy{margin-top:10px;font-size:12px;color:var(--text-2)}
+.prbox{margin:18px 0 8px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-align:center;font-size:12px;color:var(--text-2)}.prhd{display:flex;align-items:flex-start;justify-content:center;gap:8px;text-align:left}.prhd b{font-size:14px;line-height:1.5;color:var(--text)}.prtag{flex:0 0 auto;border:1px solid var(--line);border-radius:4px;padding:0 6px;font-size:11px;font-weight:600;color:var(--text-2);margin-top:3px}.prsub{margin:6px 0 10px;line-height:1.6}.prbtn{display:inline-block;padding:9px 16px;border-radius:99px;border:1px solid var(--border-strong,var(--line));color:var(--text);font-size:13px;font-weight:600;text-decoration:none}
+.iconbtn[data-act=mo-move]{min-width:42px;min-height:38px;font-size:18px}.iconbtn[disabled]{opacity:.3}
 .mini.clr{color:var(--bad);border-color:var(--bad)}
 #savechip{display:none}
 .budrow .t{display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;gap:8px}
@@ -265,6 +281,11 @@ function demo(){
   s.goals=[
     {id:'g1',name:'旅行',target:200000,due:addMonth(ym0,8),link:'',base:50000,logs:[{id:'l1',date:addMonth(ym0,-1)+'-25',amount:30000},{id:'l2',date:ym0+'-01',amount:20000}]},
     {id:'g2',name:'非常用の貯金',target:500000,due:'',link:'b2',base:0,logs:[]}];
+  s.subscr=[
+    {id:'k1',name:'動画配信',amount:1490,cycle:'month',month:0,day:15,memo:'解約はアプリの設定から',paused:false},
+    {id:'k2',name:'音楽配信',amount:1080,cycle:'month',month:0,day:3,memo:'',paused:false},
+    {id:'k3',name:'クラウド保存',amount:12000,cycle:'year',month:3,day:20,memo:'',paused:false},
+    {id:'k4',name:'ニュース購読',amount:980,cycle:'month',month:0,day:8,memo:'',paused:true}];
   s.opening[addMonth(ym0,-2)]={cash:12000,bank:180000,b2:300000,c0:3000,c1:2000,s1:0};
   return s;
 }
@@ -287,6 +308,7 @@ function normalize(s0){
   if(!Array.isArray(s.recurring))s.recurring=[];
   if(!s.recDone)s.recDone={};
   if(!Array.isArray(s.fixed))s.fixed=[];
+  if(Array.isArray(s.subs)){const mine=s.subs.filter(x=>x&&x.cycle);if(mine.length)s.subscr=(Array.isArray(s.subscr)?s.subscr:[]).concat(mine);s.subs=s.subs.filter(x=>!(x&&x.cycle))}
   if(Array.isArray(s.subs)&&s.subs.length){
     const used=new Set(s.fixed.map(f=>f.id));
     s.subs.forEach(x=>{let id=x.id;if(used.has(id))id='f'+uid();used.add(id);s.fixed.push({id,name:x.name,amount:x.amount})});
@@ -297,9 +319,13 @@ function normalize(s0){
   if(!Array.isArray(s.readings))s.readings=[];
   if(!Array.isArray(s.shop))s.shop=[];
   if(!Array.isArray(s.items))s.items=[];
+  s.items.forEach(i=>{if(i&&i.photo&&!(typeof i.photo==='string'&&i.photo.startsWith('data:image/')&&i.photo.length<400000))delete i.photo});
   if(!Array.isArray(s.buys))s.buys=[];
   if(!Array.isArray(s.prices))s.prices=[];
   if(!Array.isArray(s.goals))s.goals=[];
+  if(!Array.isArray(s.subscr))s.subscr=[];
+  s.subscr=s.subscr.filter(x=>x&&x.id&&typeof x.name==='string'&&x.amount>0);
+  delete s.warr;
   if(Array.isArray(s.recurring)&&s.recurring.length){
     const used=new Set(s.fixed.map(f=>f.id));
     s.recurring.forEach(r=>{let id=r.id;if(used.has(id))id='f'+uid();used.add(id);s.fixed.push({id,name:r.memo||r.cat,amount:r.amount,day:r.day,auto:true,kind:r.kind,cat:r.cat,src:r.src})});
@@ -548,6 +574,17 @@ function voiceHtml(){
   const txt=(voice.text+(voice.partial?' '+voice.partial:'')).trim();
   return `<div class="voicebox"><div class="row" style="gap:8px;align-items:stretch"><input type="text" data-vf="text" value="${esc(txt)}" placeholder="例 昨日 ランチ 900円 PayPay" style="flex:1;min-width:0" ${voice.busy?'disabled':''}>${ocr.d?`<button class="btn ${voice.on?'':'ghost'}" data-act="vmic" aria-label="${voice.on?'停止':'話す'}" style="flex:none;padding:0 14px">${voice.on?'停止':'話す'}</button>`:''}</div><div class="row" style="margin-top:8px"><button class="btn" data-act="vparse" ${voice.busy?'disabled':''}>${voice.busy?'読み取り中…':'入力欄に入れる'}</button><button class="btn ghost" data-act="vclose">閉じる</button></div><div class="muted" style="margin-top:6px">金額と、あれば日付・店名・支払方法を言ってください。まだ保存はされません。${ocr.d?'':'マイクはキーボードのマイクを使ってください。'}</div></div>`;
 }
+function photoData(file){
+  const draw=(src,w,h)=>{const k=Math.min(1,400/Math.max(w,h)),c=document.createElement('canvas');
+    c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));
+    const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(src,0,0,c.width,c.height);
+    return c.toDataURL('image/jpeg',.7)};
+  const viaImg=url=>new Promise((res,rej)=>{const im=new Image();im.onload=()=>{try{res(draw(im,im.naturalWidth||im.width,im.naturalHeight||im.height))}catch(e){rej(e)}};im.onerror=()=>rej(new Error('decode'));im.src=url});
+  const viaReader=()=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>viaImg(r.result).then(res,rej);r.onerror=()=>rej(new Error('read'));r.readAsDataURL(file)});
+  const viaUrl=()=>{const u=URL.createObjectURL(file);return viaImg(u).finally(()=>URL.revokeObjectURL(u))};
+  const viaBmp=()=>typeof createImageBitmap==='function'?createImageBitmap(file,{imageOrientation:'from-image'}).then(bm=>{try{return draw(bm,bm.width,bm.height)}finally{bm.close&&bm.close()}}):Promise.reject(new Error('nobmp'));
+  return viaBmp().catch(viaUrl).catch(viaReader);
+}
 function shrinkImage(file){
   return new Promise((res,rej)=>{
     const im=new Image(),u=URL.createObjectURL(file);
@@ -611,6 +648,14 @@ async function readReceipts(files){
   }
   if(ui.batch){ui.batch.busy=false;if(!ui.batch.items.some(x=>x.ok))toast('読み取れませんでした。写真を撮り直してください');render()}
 }
+function incomeSuggests(){
+  const out=[],seen=new Set();
+  const add=(cat,src,memo,amount)=>{const k=cat+'|'+memo;if(seen.has(k)||!(amount>0)||!cat)return;seen.add(k);out.push({cat,src,memo,amount})};
+  [...S.tx].filter(x=>x.kind==='income').sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0).forEach(x=>add(x.cat,x.src,x.memo||'',x.amount));
+  S.fixed.filter(f=>f.kind==='income'&&f.auto).forEach(f=>add(f.cat,f.src,f.name,f.amount));
+  return out.slice(0,4);
+}
+const lastIncome=cat=>[...S.tx].filter(x=>x.kind==='income'&&x.cat===cat).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0)[0];
 function formHtml(){
   const f=ui.form||(ui.form=defaultForm('expense'));
   const W=wallets().map(w=>w.id);
@@ -629,9 +674,10 @@ function formHtml(){
   if(f.kind==='transfer')fields+=`<label class="f">移動元<select data-f="from">${opt(accs(mvF),f.from)}</select></label><label class="f">移動先<select data-f="to">${opt(accs(mvT),f.to)}</select></label>`;
   if(f.kind==='point')fields+=W.length?`<label class="f">付与先<select data-f="to">${opt(W.map(id=>[id,ptName(id)+'('+accName(id)+')']),f.to)}</select></label><span></span>`:`<div class="muted wide" style="grid-column:1/-1">先に設定タブで電子マネーを追加してください。</div>`;
   fields+=`<label class="f">金額(円)<input type="text" inputmode="numeric" data-f="amount" value="${esc(f.amount)}" placeholder="例 1200"></label>`;
+  if(f.kind==='income'){const li=lastIncome(f.cat);if(li&&String(li.amount)!==String(f.amount))fields+=`<div class="qchips" style="grid-column:1/-1;margin:-4px 0 0"><button class="qchip" data-act="inc-last" data-amt="${li.amount}">前回の${esc(f.cat)} ${fmt(li.amount)}</button></div>`}
   fields+=`<label class="f wide">メモ<input type="text" data-f="memo" value="${esc(f.memo)}" placeholder="例 スーパーで食材"></label>`;
   const seg=[['expense','支出','exp'],['income','収入','inc'],['transfer','移動',''],['point','ポイント','']].map(([k,l,c])=>`<button data-act="kind" data-k="${k}" class="${f.kind===k?'on '+c:''}">${l}</button>`).join('');
-  return batchHtml()+`<div class="card"><h2>${ui.editing?'取引を編集':'取引を入力'}<small>${ui.editing?'':'チャージや引き出しは「移動」'}</small></h2><div class="seg">${seg}</div><div class="formgrid">${fields}</div><div class="row" style="margin-top:12px"><button class="btn" data-act="submit">${ui.editing?'更新する':'追加する'}</button>${ui.editing?'<button class="btn ghost" data-act="cancel-edit">キャンセル</button>':(f.kind==='expense'||f.kind==='income')?'<button class="btn ghost" data-act="quick-reg">よく使う取引に登録</button>':''}${ocr.s&&!ui.editing&&f.kind==='expense'?`<label class="btn ghost ocrbtn" ${ocr.busy?'aria-busy="true"':''}>${ocr.busy?'読み取り中…':'レシートを読み取る'}<input type="file" accept="image/*" multiple data-ocr="1" ${ocr.busy?'disabled':''}></label>`:''}${ocr.t&&!ui.editing&&(f.kind==='expense'||f.kind==='income')?`<button class="btn ghost ${voice.open?'on':''}" data-act="vopen">話して登録</button>`:''}</div>${voiceHtml()}</div>`;
+  return batchHtml()+`<div class="card"><h2>${ui.editing?'取引を編集':'取引を入力'}<small>${ui.editing?'':'チャージや引き出しは「移動」'}</small></h2><div class="seg">${seg}</div>${f.kind==='income'&&!ui.editing&&incomeSuggests().length?`<div class="isech" style="margin:10px 0 4px;font-size:13px">よく入れる収入<span class="muted"> タップで入力</span></div><div class="qchips">${incomeSuggests().map(c=>`<button class="qchip" data-act="inc-fill" data-cat="${esc(c.cat)}" data-src="${esc(c.src)}" data-amt="${c.amount}" data-memo="${esc(c.memo)}">${esc(c.memo||c.cat)} ${fmt(c.amount)}</button>`).join('')}</div>`:''}<div class="formgrid">${fields}</div><div class="row" style="margin-top:12px"><button class="btn" data-act="submit">${ui.editing?'更新する':'追加する'}</button>${ui.editing?'<button class="btn ghost" data-act="cancel-edit">キャンセル</button>':(f.kind==='expense'||f.kind==='income')?'<button class="btn ghost" data-act="quick-reg">よく使う取引に登録</button>':''}${ocr.s&&!ui.editing&&f.kind==='expense'?`<label class="btn ghost ocrbtn" ${ocr.busy?'aria-busy="true"':''}>${ocr.busy?'読み取り中…':'レシートを読み取る'}<input type="file" accept="image/*" multiple data-ocr="1" ${ocr.busy?'disabled':''}></label>`:''}${ocr.t&&!ui.editing&&(f.kind==='expense'||f.kind==='income')?`<button class="btn ghost ${voice.open?'on':''}" data-act="vopen">話して登録</button>`:''}</div>${voiceHtml()}</div>`;
 }
 function balanceHtml(ym){
   const start=startYM()||ym;
@@ -679,16 +725,18 @@ function budgetHtml(ym){
   return `<div class="card"><h2>予算管理<small>設定タブで変更</small></h2>${sum}${rows}</div>`;
 }
 function fixedHtml(ym){
-  if(!S.fixed.length)return `<div class="card"><h2>毎月の支払予定<small>設定タブで登録</small></h2><div class="empty">家賃・サブスク・給与など毎月のものを登録すると、ここでチェックや自動入力ができます</div></div>`;
-  const list=[...S.fixed].sort((a,b)=>(a.day||99)-(b.day||99));
+  const subItems=S.subscr.filter(x=>!x.paused&&(x.cycle!=='year'||Number(x.month)===Number(ym.slice(5,7)))).map(x=>({id:x.id,name:x.name,amount:x.amount,day:x.day||1,kind:'expense',auto:!!(x.auto&&x.cat&&x.src),cat:x.cat,src:x.src,isSub:true}));
+  if(!S.fixed.length&&!subItems.length)return `<div class="card"><h2>毎月の支払予定<small>固定費タブで登録</small></h2><div class="empty">家賃・給与など毎月のものを登録すると、ここでチェックや自動入力ができます</div></div>`;
+  const list=[...S.fixed,...subItems].sort((a,b)=>(a.day||99)-(b.day||99));
   const paid=S.paid[ym]||{},done=S.recDone[ym]||{};
   const isDone=f=>f.auto?!!done[f.id]:!!paid[f.id];
   const rows=list.map(f=>{
-    let first='',last='',sub=[];
+    let first='',last='',sub=[],vin='';
     if(f.auto){
       const d=done[f.id],exists=d&&S.tx.some(x=>x.recId===f.id&&x.date.startsWith(ym));
       first='<span class="badge tr">自動</span>';
-      last=!d?`<button class="btn sm" data-act="fx-apply" data-id="${f.id}">入力</button>`:exists?'<span class="badge pt">入力済み</span>':`<button class="btn ghost sm" data-act="fx-apply" data-id="${f.id}" title="削除した取引をもう一度入力">もう一度</button>`;
+      if(f.varAmt){last=d&&exists?'<span class="badge pt">入力済み</span>':'';if(!(d&&exists))vin=`<div style="display:flex;gap:6px;margin-top:6px;align-items:center"><input type="text" inputmode="numeric" data-vamt="${f.id}" value="${f.amount||''}" placeholder="今月の金額" style="width:112px"><button class="btn sm" data-act="fx-vapply" data-id="${f.id}">入力</button></div>`}
+      else last=!d?`<button class="btn sm" data-act="fx-apply" data-id="${f.id}">入力</button>`:exists?'<span class="badge pt">入力済み</span>':`<button class="btn ghost sm" data-act="fx-apply" data-id="${f.id}" title="削除した取引をもう一度入力">もう一度</button>`;
       sub.push((KIND[f.kind]||'支出')+'・'+f.cat+'・'+accName(f.src));
     }else first=`<input type="checkbox" data-paid="${f.id}" ${paid[f.id]?'checked':''} aria-label="支払済み">`;
     if(f.day>0)sub.push('毎月'+f.day+'日');
@@ -703,29 +751,46 @@ function fixedHtml(ym){
       }
     }
     const strike=dn&&!isInc?'color:var(--text-2)':'';
-    return `<tr><td style="width:44px">${first}</td><td style="white-space:normal;min-width:90px;${strike}">${esc(f.name)}${st?'<div style="margin-top:2px">'+st+'</div>':''}${sub.length?'<div class="muted">'+esc(sub.join('・'))+'</div>':''}</td><td class="n ${isInc?'pos':''}" style="${dn&&!isInc?'color:var(--text-2);text-decoration:line-through':!isInc?'font-weight:700':''}">${fmt(f.amount)}</td><td class="n">${last}</td></tr>`;
+    return `<tr><td style="width:44px">${first}</td><td style="white-space:normal;min-width:90px;${strike}">${esc(f.name)}${f.isSub?' <span class="itag" style="margin-left:2px">サブスク</span>':''}${st?'<div style="margin-top:2px">'+st+'</div>':''}${sub.length?'<div class="muted">'+esc(sub.join('・'))+'</div>':''}${vin}</td><td class="n ${isInc?'pos':''}" style="${dn&&!isInc?'color:var(--text-2);text-decoration:line-through':!isInc?'font-weight:700':''}">${fmt(f.amount)}</td><td class="n">${last}</td></tr>`;
   }).join('');
   const exp=list.filter(f=>f.kind!=='income');
   const unpaid=exp.filter(f=>!isDone(f)).reduce((a,f)=>a+f.amount,0),all=exp.reduce((a,f)=>a+f.amount,0);
-  const pending=list.filter(f=>f.auto&&!done[f.id]);
+  const pending=list.filter(f=>f.auto&&!f.varAmt&&!done[f.id]);
   const nUn=exp.filter(f=>!isDone(f)).length,pdAmt=all-unpaid,pc=all>0?Math.round(pdAmt/all*100):0;
   const sum=exp.length?`<div class="fxsum"><div class="top2"><div><div class="muted">未払い${nUn?'(あと'+nUn+'件)':''}</div><div class="big ${nUn?'':'ok'}">${nUn?fmt(unpaid):'すべて支払済み'}</div></div><div class="muted" style="text-align:right">支払済み ${fmt(pdAmt)}<br>予定の合計 ${fmt(all)}</div></div><div class="bar"><i style="width:${pc}%"></i></div></div>`:'';
   return `<div class="card"><h2>毎月の支払予定<small>${recs().length?(S.settings.autoRec===false?'自動入力オフ':'「自動」は日付が来たら入ります'):'支払ったらチェック'}</small></h2>${sum}<div class="wrap"><table class="tx">${rows}</table></div>${pending.length?`<div style="margin-top:10px"><button class="btn" data-act="fx-all">この月の未入力${pending.length}件をまとめて入力</button></div>`:''}</div>`;
 }
 function listHtml(ym){
-  let list=txIn(ym);
-  if(ui.day)list=list.filter(x=>x.date===ui.day);
+  const F=ui.f2=ui.f2||{cat:'',src:'',min:'',max:'',scope:'month',open:false};
+  const wide=F.scope!=='month';
+  let list=F.scope==='all'?S.tx.slice():F.scope==='year'?S.tx.filter(x=>x.date.startsWith(ym.slice(0,4))):txIn(ym);
+  if(ui.day&&!wide)list=list.filter(x=>x.date===ui.day);
   if(ui.filter!=='all')list=list.filter(x=>x.kind===ui.filter);
-  if(ui.q)list=list.filter(x=>(x.memo||'').includes(ui.q)||(x.cat||'').includes(ui.q));
-  list.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
+  if(F.cat)list=list.filter(x=>x.cat===F.cat);
+  if(F.src)list=list.filter(x=>x.src===F.src||x.from===F.src||x.to===F.src);
+  const mn=F.min===''?null:num(F.min),mx=F.max===''?null:num(F.max);
+  if(mn!=null&&mn>=0)list=list.filter(x=>x.amount>=mn);
+  if(mx!=null&&mx>=0)list=list.filter(x=>x.amount<=mx);
+  const toks=(ui.q||'').trim().toLowerCase().split(/[\s　]+/).filter(Boolean);
+  if(toks.length)list=list.filter(x=>{const hay=[x.memo,x.cat,x.src?accName(x.src):'',x.from?accName(x.from):'',x.to?accName(x.to):'',String(x.amount),fmt(x.amount),x.date].join(' ').toLowerCase();return toks.every(t=>hay.includes(t))});
+  list.sort((a,b)=>a.date<b.date?(wide?1:-1):a.date>b.date?(wide?-1:1):0);
+  const active=!!(toks.length||ui.filter!=='all'||F.cat||F.src||(mn!=null&&mn>=0)||(mx!=null&&mx>=0)||wide);
   const badge=x=>({income:'<span class="badge inc">収入</span>',expense:'<span class="badge exp">支出</span>',transfer:'<span class="badge tr">移動</span>',point:'<span class="badge pt">ポイント</span>'}[x.kind]);
   const what=x=>x.kind==='transfer'?accName(x.from)+' → '+accName(x.to):x.kind==='point'?ptName(x.to)+' → '+accName(x.to):x.cat;
   const src=x=>x.kind==='income'||x.kind==='expense'?accName(x.src):'';
-  const rows=list.map(x=>`<div class="txi"><div class="d">${esc(x.date.slice(5).replace('-','/'))}</div><div class="mid">${badge(x)} ${esc(what(x))}${src(x)?' <span class="muted">('+esc(src(x))+')</span>':''}${x.memo?'<div class="muted">'+esc(x.memo)+'</div>':''}</div><div class="amt ${x.kind==='income'?'pos':''}">${x.kind==='income'?'+':x.kind==='expense'?'−':''}${fmt(x.amount).replace('−','')}</div><div class="ops">${x.kind==='expense'&&isCard(x.src)?`<label><input type="checkbox" data-chk="${x.id}" ${x.checked?'checked':''} aria-label="カード明細と照合済み">照合済み</label>`:''}${x.kind==='expense'||x.kind==='income'?`<button class="iconbtn" data-act="quick-from" data-id="${x.id}">登録</button>`:''}<button class="iconbtn" data-act="copy" data-id="${x.id}">コピー</button><button class="iconbtn" data-act="edit" data-id="${x.id}">編集</button><button class="iconbtn" data-act="del" data-id="${x.id}">削除</button></div></div>`).join('');
+  const rows=list.map(x=>`<div class="txi"><div class="d">${wide?esc(x.date.slice(2).replace(/-/g,'/')):esc(x.date.slice(5).replace('-','/'))}</div><div class="mid">${badge(x)} ${esc(what(x))}${src(x)?' <span class="muted">('+esc(src(x))+')</span>':''}${x.memo?'<div class="muted">'+esc(x.memo)+'</div>':''}</div><div class="amt ${x.kind==='income'?'pos':''}">${x.kind==='income'?'+':x.kind==='expense'?'−':''}${fmt(x.amount).replace('−','')}</div><div class="ops">${x.kind==='expense'&&isCard(x.src)?`<label><input type="checkbox" data-chk="${x.id}" ${x.checked?'checked':''} aria-label="カード明細と照合済み">照合済み</label>`:''}${x.kind==='expense'||x.kind==='income'?`<button class="iconbtn" data-act="quick-from" data-id="${x.id}">登録</button>`:''}<button class="iconbtn" data-act="copy" data-id="${x.id}">コピー</button><button class="iconbtn" data-act="edit" data-id="${x.id}">編集</button><button class="iconbtn" data-act="del" data-id="${x.id}">削除</button></div></div>`).join('');
   const f=[['all','すべて'],['expense','支出'],['income','収入'],['transfer','移動'],['point','ポイント']];
-  return `<div class="card"><h2>取引一覧<small>${ui.day?'絞り込み中・':''}${txIn(ym).length}件</small></h2><div class="row" style="margin-bottom:8px"><select data-ch="filter" style="width:auto">${opt(f,ui.filter)}</select><input type="text" data-ch="q" value="${esc(ui.q)}" placeholder="メモ・カテゴリで検索" style="flex:1;min-width:140px"></div>${list.length?`<div>${rows}</div>`:'<div class="empty">取引がありません。上のフォームから入力してください</div>'}</div>`;
+  const sumE=list.filter(x=>x.kind==='expense').reduce((s,x)=>s+x.amount,0),sumI=list.filter(x=>x.kind==='income').reduce((s,x)=>s+x.amount,0);
+  const cats=[...new Set([...S.settings.expenseCats,...S.settings.incomeCats])];
+  const allAcc=[...new Set(recSrcList('expense').concat(recSrcList('income')))];
+  const scope=[['month','この月'],['year',ym.slice(0,4)+'年'],['all','全期間']];
+  const total=wide?(F.scope==='all'?S.tx.length:S.tx.filter(x=>x.date.startsWith(ym.slice(0,4))).length):txIn(ym).length;
+  const more=F.open?`<div class="formgrid" style="margin-bottom:8px"><label class="f">カテゴリ<select data-ch="f-cat">${opt([['','すべて'],...cats.map(c=>[c,c])],F.cat)}</select></label><label class="f">支払方法・口座<select data-ch="f-src">${opt([['','すべて'],...allAcc.map(a=>[a,accName(a)])],F.src)}</select></label><label class="f">金額 以上(円)<input type="text" inputmode="numeric" data-ch="f-min" value="${esc(F.min)}" placeholder="例 1000"></label><label class="f">金額 以下(円)<input type="text" inputmode="numeric" data-ch="f-max" value="${esc(F.max)}" placeholder="例 5000"></label><label class="f wide">探す期間<select data-ch="f-scope">${opt(scope,F.scope)}</select></label></div>`:'';
+  const nf=[F.cat,F.src,F.min!==''?1:'',F.max!==''?1:'',wide?1:''].filter(Boolean).length;
+  const summ=active?`<div class="muted" style="margin:0 0 8px">${list.length}件が見つかりました${list.length?'・支出 '+fmt(sumE)+(sumI?'・収入 '+fmt(sumI):''):''}${wide?'('+scope.find(s=>s[0]===F.scope)[1]+')':''} <button class="iconbtn" data-act="f-clear">絞り込みを解除</button></div>`:'';
+  return `<div class="card"><h2>取引一覧<small>${ui.day&&!wide?'絞り込み中・':''}${active?list.length+'/':''}${total}件</small></h2><div class="row" style="margin-bottom:8px"><select data-ch="filter" style="width:auto">${opt(f,ui.filter)}</select><input type="text" data-ch="q" value="${esc(ui.q)}" placeholder="メモ・カテゴリ・金額などで検索" style="flex:1;min-width:140px"><button class="btn ghost" data-act="f-open" style="white-space:nowrap">${F.open?'閉じる':'くわしく'}${nf&&!F.open?'('+nf+')':''}</button></div>${more}${summ}${list.length?`<div>${rows}</div>`:'<div class="empty">取引がありません。上のフォームから入力してください</div>'}</div>`;
 }
-const recs=()=>S.fixed.filter(f=>f.auto);
+const recs=(ym=curYM())=>[...S.fixed.filter(f=>f.auto&&!f.varAmt),...S.subscr.filter(x=>x.auto&&!x.paused&&x.cat&&x.src&&(x.cycle!=='year'||Number(x.month)===Number(ym.slice(5,7)))).map(x=>({id:x.id,name:x.name,amount:x.amount,day:x.day||1,kind:'expense',cat:x.cat,src:x.src,auto:true}))];
 const lastDay=ym=>{const [y,m]=ym.split('-').map(Number);return new Date(y,m,0).getDate()};
 const recSrcList=kind=>{const B=banks().map(b=>b.id),K=cards().map(c=>c.id),W=wallets().map(w=>w.id);return kind==='income'?[...B,'cash']:['cash',...K,...B,...W]};
 const KIND={expense:'支出',income:'収入'};
@@ -735,9 +800,9 @@ function applyRec(r,ym){
   (S.recDone[ym]=S.recDone[ym]||{})[r.id]=true;
 }
 function autoApply(){
-  if(S.settings.autoRec===false||!recs().length)return;
   const t=todayStr(),ym=t.slice(0,7),d=Number(t.slice(8));
-  const due=recs().filter(r=>!(S.recDone[ym]||{})[r.id]&&Math.min(r.day,lastDay(ym))<=d);
+  if(S.settings.autoRec===false||!recs(ym).length)return;
+  const due=recs(ym).filter(r=>!(S.recDone[ym]||{})[r.id]&&Math.min(r.day,lastDay(ym))<=d);
   if(!due.length)return;
   due.forEach(r=>applyRec(r,ym));
   commit();
@@ -842,18 +907,24 @@ function quickDate(){
 function shopChips(){
   if(!S.items.length)return '';
   const inList=new Set(S.shop.filter(x=>!x.done).map(x=>x.name));
-  return `<div class="isech" style="margin-top:14px;font-size:13px">よく買うもの<span class="muted"> タップでリストに入れる</span></div><div class="qchips">${S.items.map(it=>{const on=inList.has(it.name);return `<button class="qchip ${on?'on':''}" data-act="s-quick" data-id="${it.id}" ${on?'aria-pressed="true"':''}>${on?'✓ ':'＋ '}${esc(it.name)}</button>`}).join('')}</div>`;
+  return `<div class="isech" style="margin-top:14px;font-size:13px">よく買うもの<span class="muted"> タップでリストに追加</span></div><div class="qchips">${S.items.map(it=>{const on=inList.has(it.name);return `<button class="qchip ${on?'on':''}" data-act="s-quick" data-id="${it.id}" ${on?'aria-pressed="true"':''}>${on?'✓ ':'＋ '}${esc(it.name)}</button>`}).join('')}</div>`;
 }
 function shopView(){
   const f=ui.sForm=ui.sForm||{name:''};
   const todo=S.shop.filter(x=>!x.done),done=S.shop.filter(x=>x.done);
-  const row=x=>`<div class="shrow ${x.done?'done':''}"><input type="checkbox" data-ch="sh-chk" data-id="${x.id}" ${x.done?'checked':''} aria-label="買った"><div class="shn"><input type="text" class="shname" data-ch="sh-name" data-id="${x.id}" value="${esc(x.name)}"></div><button class="iconbtn" data-act="s-rec" data-id="${x.id}" title="家計簿に入力">記録</button><button class="iconbtn" data-act="s-del" data-id="${x.id}" aria-label="削除">✕</button></div>`;
-  return `<div class="card"><h2>買い物リスト<small>${todo.length?'あと'+todo.length+'件':'空です'}</small></h2>
-  <div class="row" style="gap:8px;align-items:stretch"><input type="text" data-sf="name" value="${esc(f.name)}" placeholder="買うもの(例 牛乳)" style="flex:1;min-width:0"><button class="btn" data-act="s-add" style="flex:none;padding:0 14px">追加</button></div>
+  const total=S.shop.length,pc=total?Math.round(done.length/total*100):0;
+  const row=x=>`<div class="shrow ${x.done?'done':''}"><input type="checkbox" data-ch="sh-chk" data-id="${x.id}" ${x.done?'checked':''} aria-label="${esc(x.name)}を買った"><div class="shn"><input type="text" class="shname" data-ch="sh-name" data-id="${x.id}" value="${esc(x.name)}" aria-label="品名"></div><button class="iconbtn" data-act="s-del" data-id="${x.id}" aria-label="${esc(x.name)}を削除">✕</button></div>`;
+  const state=!total?'空です':todo.length?`あと${todo.length}件`:'すべて買いました';
+  const prog=total?`<div class="shprog"><div class="shbar"><i style="width:${pc}%"></i></div><span>${done.length} / ${total} 買った</span></div>`:'';
+  const empty=`<div class="shempty"><div><b>買うものはありません</b></div><div class="muted">上の欄に品名を入れて「追加」を押してください。${S.items.length?'下の「よく買うもの」からも、1タップで入れられます。':''}</div></div>`;
+  const allDone=total&&!todo.length?`<div class="shok">すべて買いました。</div>`:'';
+  return `<div class="card"><h2>買い物リスト<small>${state}</small></h2>${prog}
+  <div class="row" style="gap:8px;align-items:stretch"><input type="text" data-sf="name" value="${esc(f.name)}" placeholder="買うものを入力(例 牛乳)" style="flex:1;min-width:0" aria-label="買うもの"><button class="btn" data-act="s-add" style="flex:none;padding:0 16px">追加</button></div>
   ${shopChips()}
-  ${todo.length?`<div class="shlist">${todo.map(row).join('')}</div>`:`<div class="muted" style="margin:12px 0">買うものを追加してください。買ったらチェックを入れます。</div>`}
-  ${done.length?`<div class="bgh" style="margin-top:14px">買った</div><div class="shlist">${done.map(row).join('')}</div><div style="margin-top:8px"><button class="btn ghost sm" data-act="s-clear">買ったものを消す</button></div>`:''}
-  <div class="muted" style="margin-top:10px">「記録」を押すと、品名が月次の入力欄のメモに入ります(まだ保存はされません)。</div></div>`+calcCard();
+  <div class="shh"><span>買うもの</span><b>${todo.length}</b></div>
+  ${todo.length?`<div class="shlist">${todo.map(row).join('')}</div>`:(total?'':empty)}${allDone}
+  ${done.length?`<div class="shh done"><span>買った</span><b>${done.length}</b></div><div class="shlist">${done.map(row).join('')}</div><div style="margin-top:8px"><button class="btn ghost sm" data-act="s-clear">買ったものをリストから消す</button></div>`:''}
+  </div>`+calcCard();
 }
 /* ---------- 定番品(商品マスター)と購入履歴 ---------- */
 const IUNITS=['g','ml','ロール','m','枚','個'];
@@ -888,14 +959,20 @@ function verdict(it,real){
   if(t>0)return {ok:false,text:'目標より高い(あと'+fmtU(real-t)+'円/'+it.unit+')'};
   return {ok:false,text:best!=null?'底値より+'+fmtU(real-best)+'円/'+it.unit:'目標がまだ未設定です'};
 }
+const itemPrice=it=>{if(it.regPrice>0)return it.regPrice;const b=itemBuys(it)[0];return b?b.paid:0};
+const AFF={amazon:'22247230f-22',rk:'5a6e203c.fe7e8f37.5a6e203d.8f457423',vcSid:'3791654',vcPid:'892767330'};
+const shopLinks=it=>{const q=encodeURIComponent((it.name+' '+(it.spec||'')).trim());
+  const yahoo='https://shopping.yahoo.co.jp/search?p='+q;
+  const L=[['Amazon','https://www.amazon.co.jp/s?k='+q+'&tag='+AFF.amazon],['楽天','https://hb.afl.rakuten.co.jp/ichiba/'+AFF.rk+'/?pc='+encodeURIComponent('https://search.rakuten.co.jp/search/mall/'+q+'/')+'&link_type=text'],['Yahoo!','https://ck.jp.ap.valuecommerce.com/servlet/referral?sid='+AFF.vcSid+'&pid='+AFF.vcPid+'&vc_url='+encodeURIComponent(yahoo)]];
+  return `<div class="shoplinks"><span class="lbl">ネットで探す</span><span class="prtag2">PR</span>${L.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener noreferrer sponsored">${n}</a>`).join('')}</div>`};
 function itemCard(it){
   const st=itemStats(it),open=ui.itemOpen===it.id,u=it.unit;
   const last=st.last,lr=last?bReal(last):null,v=lr!=null?verdict(it,lr):null;
-  let next='';
-  if(last&&it.days>0){const due=addDays(last.date,it.days),d=dayDiff(todayStr(),due);next=d>0?'あと'+d+'日':d===0?'今日':(-d)+'日すぎ'}
+  let next='',soon=false;
+  if(last&&it.days>0){const due=addDays(last.date,it.days),d=dayDiff(todayStr(),due);next=d>0?'あと'+d+'日':d===0?'今日':(-d)+'日すぎ';soon=d<=3}
   const stat=(l,val)=>`<div class="ist"><div class="muted">${l}</div><b>${val}</b></div>`;
-  const head=`<button class="ihead" data-act="i-open" data-id="${it.id}"><div class="in"><b>${esc(it.name)}</b>${it.spec?`<span class="muted"> ${esc(it.spec)}</span>`:''}${it.store?`<div class="muted" style="font-size:12px">${esc(it.store)}</div>`:''}</div><span class="muted">${open?'▲':'▼'}</span></button>`;
-  const stats=`<div class="igrid">${stat('底値(実質)',st.best?fmtU(bReal(st.best))+'円/'+u:'-')}${stat('最新(実質)',lr!=null?fmtU(lr)+'円/'+u:'-')}${stat('目標',it.target>0?fmtU(it.target)+'円/'+u+'以下':'未設定')}${stat('次の買い時',next||'-')}${regUnit(it)>0?stat('通常単価',fmtU(regUnit(it))+'円/'+u):''}${lr!=null&&discPct(it,lr)!=null?stat('最新の割引率(実質)',pctTxt(discPct(it,lr))):''}</div>${v?`<div class="ichip ${v.ok?'ok':'ng'}">${v.ok?'◎':'△'} 最新: ${esc(v.text)}</div>`:''}`;
+  const head=`<button class="ihead" data-act="i-open" data-id="${it.id}">${it.photo?`<img class="ithumb" src="${it.photo}" alt="">`:''}<div class="in" style="flex:1"><b>${esc(it.name)}</b>${soon?'<span class="itag">そろそろ買う</span>':''}${it.spec?`<span class="muted"> ${esc(it.spec)}</span>`:''}${it.store?`<div class="muted" style="font-size:12px">${esc(it.store)}</div>`:''}${it.memo?`<div class="imemo">${esc(it.memo)}</div>`:''}</div>${itemPrice(it)>0?`<span class="iprice">${fmt(itemPrice(it))}</span>`:''}<span class="muted">${open?'▲':'▼'}</span></button>`;
+  const stats=`<div class="igrid">${stat('これまでの最安',st.best?fmtU(bReal(st.best))+'円/'+u:'-')}${stat('前回の単価',lr!=null?fmtU(lr)+'円/'+u:'-')}${stat('目標単価',it.target>0?fmtU(it.target)+'円/'+u+'以下':'未設定')}${stat('次に買う目安',next||'-')}${regUnit(it)>0?stat('通常単価',fmtU(regUnit(it))+'円/'+u):''}${lr!=null&&discPct(it,lr)!=null?stat('前回の割引',pctTxt(discPct(it,lr))):''}</div>${v?`<div class="ichip ${v.ok?'ok':'ng'}">${v.ok?'◎':'△'} 前回の購入: ${esc(v.text)}</div>`:''}`;
   if(!open)return `<div class="card icard">${head}${stats}</div>`;
   const ck=ui.ck||(ui.ck={paid:'',qty:'',store:''});
   const bf=ui.bForm=ui.bForm||{date:todayStr(),store:it.store||'',paid:'',qty:'',point:'',rate:'',also:false,src:'cash'};
@@ -905,12 +982,12 @@ function itemCard(it){
   const seenH=st.seen.length?`<div class="isech" style="margin-top:12px;font-size:13px">見かけた価格<span class="muted"> ${st.seen.length}件(底値には入りません)</span></div>`+st.seen.map(x=>`<div class="hrow"><div><b>${fmtU(x.price/x.qty)}円/${u}</b><div class="muted">${esc(x.date.slice(5).replace('-','/'))} ${esc(x.store||'')}・${fmt(x.price)}・${fmtU(x.qty)}${u}</div></div><button class="iconbtn" data-act="p-del" data-id="${x.id}" aria-label="削除">✕</button></div>`).join(''):'';
   const stores=st.stores.length>0?`<div class="muted" style="margin:6px 0">店別の最安(実質・見かけた価格を含む): ${st.stores.map(([k,vv])=>esc(k)+' '+fmtU(vv)).join(' / ')}</div>`:'';
   const exCats=S.settings.expenseCats.map(c=>[c,c]);
+  const tabs=[['check','価格比べ'],['buy','購入記録'],['hist','履歴'+(st.bs.length?' '+st.bs.length:'')],['set','設定']],tb=ui.itemTab||'check';
+  const secs={check:`<div class="isec"><div class="isech">価格チェック<span class="muted"> 店頭で見ている価格を入れる</span></div><div class="formgrid" style="margin-top:6px"><label class="f">価格(円)<input type="text" inputmode="numeric" data-ck="paid" value="${esc(ck.paid)}" placeholder="例 780"></label><label class="f">内容量(${esc(u)})<input type="text" inputmode="decimal" data-ck="qty" value="${esc(ck.qty)}" placeholder="例 1200"></label><label class="f wide">店名<input type="text" data-ck="store" value="${esc(ck.store||'')}" placeholder="例 ドラッグストアB"></label></div><div id="ckres" class="ckres">${ckResult(it)}</div><div style="margin-top:8px"><button class="btn ghost sm" data-act="p-add" data-id="${it.id}">この価格を記録(買わなかった価格)</button></div></div>`,buy:`<div class="isec"><div class="isech">購入を記録</div><div class="formgrid" style="margin-top:6px"><label class="f">購入日<input type="date" data-bf="date" value="${esc(bf.date)}"></label><label class="f">購入店舗<input type="text" data-bf="store" list="storelist" value="${esc(bf.store)}" placeholder="例 ドラッグストアA"><datalist id="storelist">${[...new Set([...S.items.map(x=>x.store),...S.buys.map(b=>b.store),...S.prices.map(b=>b.store)].filter(Boolean))].map(s=>`<option value="${esc(s)}">`).join('')}</datalist></label><label class="f">支払額(税込)<input type="text" inputmode="numeric" data-bf="paid" value="${esc(bf.paid)}" placeholder="円"></label><label class="f">内容量(${esc(u)})<input type="text" inputmode="decimal" data-bf="qty" value="${esc(bf.qty)}" placeholder="例 1200"></label><label class="f">割引率(%)<input type="text" inputmode="decimal" data-bf="rate" value="${esc(bf.rate||'')}" placeholder="例 20"></label><label class="f">獲得ポイント(円相当)<input type="text" inputmode="numeric" data-bf="point" value="${esc(bf.point)}" placeholder="例 40"></label><div class="muted wide" style="grid-column:1/-1;margin-top:-2px">${regUnit(it)>0?'支払額が空で割引率があれば、通常単価から支払額を計算します。':'値段を設定すると、割引率から支払額を計算できます。'}獲得ポイントは実質単価に使います。</div><label class="row wide" style="cursor:pointer"><input type="checkbox" data-ch="bf-also" ${bf.also?'checked':''}><span>家計簿にも支出として入力する(${esc(it.cat||'日用品')})</span></label>${bf.also?`<label class="f wide">支払方法<select data-bf="src">${opt(srcE.map(x=>[x,accName(x)]),bf.src)}</select></label>`:''}</div><div style="margin-top:8px"><button class="btn" data-act="b-add" data-id="${it.id}">記録する</button></div></div>`,hist:`<div class="isec"><div class="isech">購入履歴<span class="muted"> ${st.bs.length}件</span></div>${stores}${hist||'<div class="muted" style="margin-top:6px">まだ購入の記録がありません。</div>'}${seenH}</div>`,set:`<div class="isec"><div class="isech">この商品の設定</div><div class="formgrid" style="margin-top:6px"><div class="f wide">写真${it.photo?`<img class="iphoto" src="${it.photo}" alt="${esc(it.name)}の写真">`:''}<div class="iphrow"><label class="btn ghost sm ocrbtn"><input type="file" accept="image/*" data-iphoto="${it.id}">${it.photo?'写真を変える':'写真を追加(撮る・選ぶ)'}</label>${it.photo?`<button class="iconbtn" data-act="i-photodel" data-id="${it.id}">写真を消す</button>`:''}</div></div><label class="f wide">商品名<input type="text" data-ch="i-name" data-id="${it.id}" value="${esc(it.name)}"></label><label class="f wide">値段(円)<input type="text" inputmode="numeric" data-ch="i-reg" data-id="${it.id}" value="${it.regPrice||''}" placeholder="普段の価格"></label><label class="f wide">規格<input type="text" data-ch="i-spec" data-id="${it.id}" value="${esc(it.spec||'')}"></label><label class="f">単価の単位<select data-ch="i-unit" data-id="${it.id}">${opt(IUNITS.map(x=>[x,'1'+x+'あたり']),it.unit)}</select></label><label class="f">目標単価(円/${esc(u)})<input type="text" inputmode="decimal" data-ch="i-target" data-id="${it.id}" value="${it.target||''}" placeholder="例 0.75"></label><label class="f wide">購入店舗<input type="text" data-ch="i-store" data-id="${it.id}" value="${esc(it.store||'')}" placeholder="例 ドラッグストアA"></label><label class="f">消費ペース(日)<input type="text" inputmode="numeric" data-ch="i-days" data-id="${it.id}" value="${it.days||''}" placeholder="例 30"></label><label class="f wide">メモ<textarea data-ch="i-memo" data-id="${it.id}" rows="2" maxlength="200" placeholder="例 詰め替えはAmazon定期便が安い">${esc(it.memo||'')}</textarea></label><label class="f wide">家計簿のカテゴリ<select data-ch="i-cat" data-id="${it.id}">${opt(exCats,it.cat||'日用品')}</select></label></div><div style="margin-top:8px;text-align:right"><button class="iconbtn" data-act="i-del" data-id="${it.id}">この商品を削除</button></div></div>`};
   return `<div class="card icard open">${head}${stats}
-  <div class="isec" style="border-top:0;padding-bottom:0"><button class="btn sm" data-act="s-quick" data-id="${it.id}">買い物リストに入れる</button></div>
-  <div class="isec"><div class="isech">価格チェック<span class="muted"> 店頭で見ている価格を入れる</span></div><div class="formgrid" style="margin-top:6px"><label class="f">価格(円)<input type="text" inputmode="numeric" data-ck="paid" value="${esc(ck.paid)}" placeholder="例 780"></label><label class="f">内容量(${esc(u)})<input type="text" inputmode="decimal" data-ck="qty" value="${esc(ck.qty)}" placeholder="例 1200"></label><label class="f wide">店名<input type="text" data-ck="store" value="${esc(ck.store||'')}" placeholder="例 ドラッグストアB"></label></div><div id="ckres" class="ckres">${ckResult(it)}</div><div style="margin-top:8px"><button class="btn ghost sm" data-act="p-add" data-id="${it.id}">この価格を記録(買わなかった価格)</button></div></div>
-  <div class="isec"><div class="isech">購入を記録</div><div class="formgrid" style="margin-top:6px"><label class="f">購入日<input type="date" data-bf="date" value="${esc(bf.date)}"></label><label class="f">購入店舗<input type="text" data-bf="store" list="storelist" value="${esc(bf.store)}" placeholder="例 ドラッグストアA"><datalist id="storelist">${[...new Set([...S.items.map(x=>x.store),...S.buys.map(b=>b.store),...S.prices.map(b=>b.store)].filter(Boolean))].map(s=>`<option value="${esc(s)}">`).join('')}</datalist></label><label class="f">支払額(税込)<input type="text" inputmode="numeric" data-bf="paid" value="${esc(bf.paid)}" placeholder="円"></label><label class="f">内容量(${esc(u)})<input type="text" inputmode="decimal" data-bf="qty" value="${esc(bf.qty)}" placeholder="例 1200"></label><label class="f">割引率(%)<input type="text" inputmode="decimal" data-bf="rate" value="${esc(bf.rate||'')}" placeholder="例 20"></label><label class="f">獲得ポイント(円相当)<input type="text" inputmode="numeric" data-bf="point" value="${esc(bf.point)}" placeholder="例 40"></label><div class="muted wide" style="grid-column:1/-1;margin-top:-2px">${regUnit(it)>0?'支払額が空で割引率があれば、通常単価から支払額を計算します。':'値段を設定すると、割引率から支払額を計算できます。'}獲得ポイントは実質単価に使います。</div><label class="row wide" style="cursor:pointer"><input type="checkbox" data-ch="bf-also" ${bf.also?'checked':''}><span>家計簿にも支出として入力する(${esc(it.cat||'日用品')})</span></label>${bf.also?`<label class="f wide">支払方法<select data-bf="src">${opt(srcE.map(x=>[x,accName(x)]),bf.src)}</select></label>`:''}</div><div style="margin-top:8px"><button class="btn" data-act="b-add" data-id="${it.id}">記録する</button></div></div>
-  <div class="isec"><div class="isech">購入履歴<span class="muted"> ${st.bs.length}件</span></div>${stores}${hist||'<div class="muted" style="margin-top:6px">まだ購入の記録がありません。</div>'}${seenH}</div>
-  <div class="isec"><div class="isech">この商品の設定</div><div class="formgrid" style="margin-top:6px"><label class="f wide">商品名<input type="text" data-ch="i-name" data-id="${it.id}" value="${esc(it.name)}"></label><label class="f wide">値段(円)<input type="text" inputmode="numeric" data-ch="i-reg" data-id="${it.id}" value="${it.regPrice||''}" placeholder="普段の価格"></label><label class="f wide">規格<input type="text" data-ch="i-spec" data-id="${it.id}" value="${esc(it.spec||'')}"></label><label class="f">基準単位<select data-ch="i-unit" data-id="${it.id}">${opt(IUNITS.map(x=>[x,'1'+x+'あたり']),it.unit)}</select></label><label class="f">目標単価(円/${esc(u)})<input type="text" inputmode="decimal" data-ch="i-target" data-id="${it.id}" value="${it.target||''}" placeholder="例 0.75"></label><label class="f wide">購入店舗<input type="text" data-ch="i-store" data-id="${it.id}" value="${esc(it.store||'')}" placeholder="例 ドラッグストアA"></label><label class="f">消費ペース(日)<input type="text" inputmode="numeric" data-ch="i-days" data-id="${it.id}" value="${it.days||''}" placeholder="例 30"></label><label class="f wide">家計簿のカテゴリ<select data-ch="i-cat" data-id="${it.id}">${opt(exCats,it.cat||'日用品')}</select></label></div><div style="margin-top:8px;text-align:right"><button class="iconbtn" data-act="i-del" data-id="${it.id}">この商品を削除</button></div></div></div>`;
+  <div class="isec" style="border-top:0;padding:0 0 4px"><button class="btn sm" data-act="s-quick" data-id="${it.id}">買い物リストに入れる</button>${shopLinks(it)}</div>
+  <div class="itabs" role="tablist">${tabs.map(([k,l])=>`<button class="itab${tb===k?' on':''}" role="tab" aria-selected="${tb===k}" data-act="i-tab" data-id="${k}">${l}</button>`).join('')}</div>
+  <div class="itabbody">${secs[tb]||secs.check}</div></div>`;
 }
 function ckResult(it){
   const ck=ui.ck||{},paid=num(ck.paid),qty=num(ck.qty);
@@ -935,9 +1012,48 @@ function calcCard(){
 }
 function itemsView(){
   const f=ui.iForm=ui.iForm||{name:'',spec:'',unit:'g',target:'',days:'',reg:'',store:''};
-  const add=`<div class="card"><h2>定番品を追加</h2><div class="formgrid"><label class="f wide">商品名<input type="text" data-if="name" value="${esc(f.name)}" placeholder="例 洗濯洗剤 アタックZERO 詰め替え"></label><label class="f wide">値段(円)<input type="text" inputmode="numeric" data-if="reg" value="${esc(f.reg||'')}" placeholder="規格の量の普段の価格"></label><label class="f wide">規格<input type="text" data-if="spec" value="${esc(f.spec)}" placeholder="例 1200g"></label><label class="f">基準単位<select data-if="unit">${opt(IUNITS.map(x=>[x,'1'+x+'あたり']),f.unit)}</select></label><label class="f">目標単価(円)<input type="text" inputmode="decimal" data-if="target" value="${esc(f.target)}" placeholder="例 0.75"></label><label class="f wide">購入店舗<input type="text" data-if="store" value="${esc(f.store||'')}" placeholder="例 ドラッグストアA、Amazon定期おトク便"></label><label class="f">消費ペース(日)<input type="text" inputmode="numeric" data-if="days" value="${esc(f.days)}" placeholder="例 30"></label></div><div style="margin-top:8px"><button class="btn" data-act="i-add">追加する</button></div><div class="muted" style="margin-top:6px">値段(規格に書いた量の普段の価格)を入れると、割引率が自動で出ます。規格には「1200g」のように量を入れてください。目標単価は「これ以下なら迷わず買う」基準です。底値は購入履歴から自動で更新されます。</div></div>`;
-  const list=S.items.length?S.items.map(itemCard).join(''):'<div class="card"><div class="muted">定番品を追加すると、購入のたびに単価を比べられます。</div></div>';
-  return list+add;
+  const add=`<div class="card"><h2>定番品を追加<small><button class="iconbtn" data-act="i-addtoggle">閉じる</button></small></h2><div class="formgrid"><div class="f wide">写真(あとからでも追加できます)${f.photo?`<img class="iphoto" src="${f.photo}" alt="">`:''}<div class="iphrow"><label class="btn ghost sm ocrbtn"><input type="file" accept="image/*" data-iphoto="new">${f.photo?'写真を変える':'写真を追加(撮る・選ぶ)'}</label>${f.photo?`<button class="iconbtn" data-act="i-photodel" data-id="new">写真を消す</button>`:''}</div></div><label class="f wide">商品名<input type="text" data-if="name" value="${esc(f.name)}" placeholder="例 洗濯洗剤 アタックZERO 詰め替え"></label><label class="f wide">値段(円)<input type="text" inputmode="numeric" data-if="reg" value="${esc(f.reg||'')}" placeholder="規格の量の普段の価格"></label><label class="f wide">規格<input type="text" data-if="spec" value="${esc(f.spec)}" placeholder="例 1200g"></label><label class="f">単価の単位<select data-if="unit">${opt(IUNITS.map(x=>[x,'1'+x+'あたり']),f.unit)}</select></label><label class="f">目標単価(円・これ以下なら買う)<input type="text" inputmode="decimal" data-if="target" value="${esc(f.target)}" placeholder="例 0.75"></label><label class="f wide">購入店舗<input type="text" data-if="store" value="${esc(f.store||'')}" placeholder="例 ドラッグストアA、Amazon定期おトク便"></label><label class="f">消費ペース(日)<input type="text" inputmode="numeric" data-if="days" value="${esc(f.days)}" placeholder="例 30"></label><label class="f wide">メモ<textarea data-if="memo" rows="2" maxlength="200" placeholder="例 詰め替えはAmazon定期便が安い・香り無しを選ぶ">${esc(f.memo||'')}</textarea></label></div><div style="margin-top:8px"><button class="btn" data-act="i-add">追加する</button></div><div class="muted ihelp">・規格は「1200g」のように量を入れる<br>・値段を入れると割引率が自動で出る<br>・最安値は購入の記録から自動で更新</div></div>`;
+  const top=ui.iAdd?add:`<button class="btn iaddbtn" data-act="i-addtoggle">＋ 定番品を追加</button>`;
+  const list=S.items.length?S.items.map(itemCard).join(''):'<div class="card"><b>よく買う日用品を登録しましょう</b><div class="muted" style="margin-top:4px">洗剤・ティッシュ・シャンプーなど。買うたびに単価を比べて、安いときがわかります。</div></div>';
+  return top+list;
+}
+/* ---------- サブスク管理・家電と保証書 ---------- */
+const mdTxt=s=>Number(s.slice(5,7))+'/'+Number(s.slice(8,10));
+const dayTxt=d=>d<=0?'今日':d===1?'明日':'あと'+d+'日';
+function subNext(x){
+  const t=todayStr(),y0=Number(t.slice(0,4)),m0=Number(t.slice(5,7));
+  const mk=(y,m)=>{const last=new Date(y,m,0).getDate();return y+'-'+pad(m)+'-'+pad(Math.min(x.day||1,last))};
+  if(x.cycle==='year'){let d=mk(y0,x.month||1);if(d<t)d=mk(y0+1,x.month||1);return d}
+  let d=mk(y0,m0);if(d<t){const nm=m0===12?1:m0+1,ny=m0===12?y0+1:y0;d=mk(ny,nm)}return d;
+}
+const subMonthly=x=>x.cycle==='year'?x.amount/12:x.amount;
+const subYearly=x=>x.cycle==='year'?x.amount:x.amount*12;
+function keepView(){
+  const seg=ui.keepSeg==='subs'?'subs':'fixed';
+  const tabs=`<div class="itabs" role="tablist" style="margin:0 0 12px">${[['fixed','固定費'],['subs','サブスク']].map(([k,l])=>`<button class="itab${seg===k?' on':''}" role="tab" aria-selected="${seg===k}" data-act="k-seg" data-id="${k}">${l}</button>`).join('')}</div>`;
+  return tabs+(seg==='subs'?subsCard():fixedCardHtml());
+}
+function subAutoDefaults(x){const cats=S.settings.expenseCats;if(!x.cat||!cats.includes(x.cat))x.cat=cats.includes('娯楽')?'娯楽':(cats[0]||'');const sl=recSrcList('expense');if(!x.src||!sl.includes(x.src))x.src=sl[0]||''}
+function subSkipThisMonth(x){const t=todayStr(),ym=t.slice(0,7);if(x.cycle==='year'&&Number(x.month)!==Number(ym.slice(5,7)))return;if(Math.min(x.day||1,lastDay(ym))<=Number(t.slice(8)))(S.recDone[ym]=S.recDone[ym]||{})[x.id]=true}
+function subAutoFields(o,mk){return `<label class="f">カテゴリ<select ${mk('cat')}>${opt(S.settings.expenseCats.map(c=>[c,c]),o.cat)}</select></label><label class="f">支払方法<select ${mk('src')}>${opt(recSrcList('expense').map(id=>[id,accName(id)]),o.src)}</select></label><div class="muted" style="grid-column:1/-1">今月の支払い日をすぎている場合は、来月から入ります。</div>`}
+function subsCard(){
+  const f=ui.kForm=ui.kForm||{name:'',amount:'',cycle:'month',month:'',day:'',memo:''};
+  const act=S.subscr.filter(x=>!x.paused).map(x=>({x,next:subNext(x)})).sort((a,b)=>a.next<b.next?-1:a.next>b.next?1:0);
+  const off=S.subscr.filter(x=>x.paused);
+  const mo=act.reduce((a,o)=>a+subMonthly(o.x),0),yr=act.reduce((a,o)=>a+subYearly(o.x),0);
+  const t=todayStr();
+  const edit=x=>`<div class="kedit"><div class="formgrid" style="margin-top:0"><label class="f wide">名前<input type="text" data-ch="sub-set" data-k="name" data-id="${x.id}" value="${esc(x.name)}" maxlength="40"></label><label class="f">金額(円)<input type="text" inputmode="numeric" data-ch="sub-set" data-k="amount" data-id="${x.id}" value="${x.amount||''}"></label><label class="f">支払いの周期<select data-ch="sub-set" data-k="cycle" data-id="${x.id}">${opt([['month','毎月'],['year','毎年']],x.cycle)}</select></label>${x.cycle==='year'?`<label class="f">支払う月<input type="text" inputmode="numeric" data-ch="sub-set" data-k="month" data-id="${x.id}" value="${x.month||''}" placeholder="1〜12"></label>`:''}<label class="f">支払う日<input type="text" inputmode="numeric" data-ch="sub-set" data-k="day" data-id="${x.id}" value="${x.day||''}" placeholder="1〜31"></label><label class="row" style="cursor:pointer;grid-column:1/-1"><input type="checkbox" data-ch="sub-set" data-k="auto" data-id="${x.id}" ${x.auto?'checked':''}><span>日付が来たら、自動で取引に入れる</span></label>${x.auto?(subAutoDefaults(x),subAutoFields(x,k=>`data-ch="sub-set" data-k="${k}" data-id="${x.id}"`)):''}<label class="f wide">メモ(解約のしかた・登録メールなど)<textarea rows="2" maxlength="200" data-ch="sub-set" data-k="memo" data-id="${x.id}">${esc(x.memo||'')}</textarea></label></div><div class="row" style="margin-top:8px;justify-content:space-between"><button class="btn ghost sm" data-act="sub-tog" data-id="${x.id}">${x.paused?'利用を再開する':'解約した・止めた'}</button><button class="iconbtn" data-act="sub-del" data-id="${x.id}">削除</button></div></div>`;
+  const row=(x,next)=>{
+    const open=ui.kOpen==='sub:'+x.id,d=next?dayDiff(t,next):0;
+    const per=x.cycle==='year'?'毎年'+x.month+'月'+x.day+'日':'毎月'+x.day+'日';
+    const sub=x.paused?per+'・停止中':(x.auto?'自動入力・':'')+per+'・次は '+mdTxt(next)+'('+dayTxt(d)+')'+(x.cycle==='year'?'・月あたり '+fmt(Math.round(subMonthly(x))):'');
+    return `<div class="krow"><button class="khead" data-act="k-open" data-kind="sub" data-id="${x.id}"><div class="kn"><b>${esc(x.name)}</b>${!x.paused&&d<=7?'<span class="itag">もうすぐ</span>':''}<div class="ksub">${sub}</div>${x.memo&&!open?`<div class="ksub kmemo">${esc(x.memo.split('\n')[0])}</div>`:''}</div><span class="kamt">${fmt(x.amount)}<small>/${x.cycle==='year'?'年':'月'}</small></span><span class="muted">${open?'▲':'▼'}</span></button>${open?edit(x):''}</div>`};
+  const add=ui.kAddSub?`<div class="card"><h2>サブスクを追加<small><button class="iconbtn" data-act="k-addtoggle" data-id="sub">閉じる</button></small></h2><div class="formgrid"><label class="f wide">名前<input type="text" data-kf="name" value="${esc(f.name)}" maxlength="40" placeholder="例 動画配信サービス"></label><label class="f">金額(円)<input type="text" inputmode="numeric" data-kf="amount" value="${esc(f.amount)}" placeholder="例 1490"></label><label class="f">支払いの周期<select data-kf="cycle">${opt([['month','毎月'],['year','毎年']],f.cycle)}</select></label>${f.cycle==='year'?`<label class="f">支払う月<input type="text" inputmode="numeric" data-kf="month" value="${esc(f.month)}" placeholder="1〜12"></label>`:''}<label class="f">支払う日<input type="text" inputmode="numeric" data-kf="day" value="${esc(f.day)}" placeholder="1〜31"></label><label class="row" style="cursor:pointer;grid-column:1/-1"><input type="checkbox" data-kf="auto" ${f.auto?'checked':''}><span>日付が来たら、自動で取引に入れる</span></label>${f.auto?(subAutoDefaults(f),subAutoFields(f,k=>`data-kf="${k}"`)):''}<label class="f wide">メモ<textarea rows="2" maxlength="200" data-kf="memo" placeholder="例 解約はアプリの設定から">${esc(f.memo)}</textarea></label></div><div style="margin-top:8px"><button class="btn" data-act="sub-add">追加する</button></div></div>`:`<button class="btn iaddbtn" data-act="k-addtoggle" data-id="sub">＋ サブスクを追加</button>`;
+  const autoSw=`<label class="row" style="margin-bottom:10px;cursor:pointer"><input type="checkbox" data-ch="autorec" ${S.settings.autoRec===false?'':'checked'}><span>今月を開いたとき、日付が来た「自動」の分を自動で入力する</span></label>`;
+  const sum=`<div class="ksum"><div><small>月あたり(${act.length}件)</small><b>${fmt(Math.round(mo))}</b></div><div><small>1年あたり</small><b>${fmt(Math.round(yr))}</b></div></div>`;
+  const list=act.length?`<div class="card"><h2>契約中<small>支払いが近い順</small></h2>${autoSw}${sum}${act.map(o=>row(o.x,o.next)).join('')}</div>`:`<div class="card"><b>サブスクを登録しましょう</b><div class="muted" style="margin-top:4px">動画・音楽・クラウド・ジムなど、毎月や毎年かかるお金を一覧にします。使っていないものが見つかります。</div></div>`;
+  const offList=off.length?`<div class="card"><h2>停止中<small>${off.length}件</small></h2>${off.map(x=>row(x,'')).join('')}</div>`:'';
+  return add+list+offList;
 }
 /* ---------- 自動バックアップ ---------- */
 const BKEY='kakeibo-backups-v1';
@@ -947,6 +1063,7 @@ function saveBk(a){
   a.sort((x,y)=>y.at-x.at);
   for(;;){try{localStorage.setItem(BKEY,JSON.stringify(a));return}catch(e){if(a.length<=1)return;a.pop()}}
 }
+const noPhoto=(k,v)=>k==='photo'?undefined:v;
 function putBk(kind,js,label){
   const d=todayStr(),at=Date.now(),n=S.tx.length;
   let a=loadBk();const e={id:kind+'-'+(kind==='auto'?d:at),kind,date:d,at,n,label:label||'',json:js};
@@ -958,9 +1075,9 @@ function putBk(kind,js,label){
 function autoBackup(force){
   if(!S||(S.settings.noBackup&&!force)||(!S.tx.length&&!(S.fixed||[]).length))return false;
   const now=Date.now();if(!force&&now-bkLast<1800000)return false;
-  bkLast=now;putBk('auto',JSON.stringify(S));return true;
+  bkLast=now;putBk('auto',JSON.stringify(S,noPhoto));return true;
 }
-function safeBk(label){try{if(S&&(S.tx.length||(S.fixed||[]).length))putBk('safe',JSON.stringify(S),label)}catch(e){}}
+function safeBk(label){try{if(S&&(S.tx.length||(S.fixed||[]).length))putBk('safe',JSON.stringify(S,noPhoto),label)}catch(e){}}
 async function loadRemoteBk(){
   if(!syncOn||!syncCol)return;
   const out=[];
@@ -1027,10 +1144,34 @@ function goalsView(){
   const add=`<div class="card"><h2>貯金目標を作る</h2><div class="formgrid"><label class="f wide">目標の名前<input type="text" data-gf="name" value="${esc(f.name)}" placeholder="例 旅行・引っ越し・非常用"></label><label class="f">目標金額(円)<input type="text" inputmode="numeric" data-gf="target" value="${esc(f.target)}" placeholder="例 200000"></label><label class="f">期限(年月)<input type="month" data-gf="due" value="${esc(f.due)}"></label><label class="f wide">貯まった金額の数え方<select data-gf="link">${opt([['','手入力(積み立てを記録)'],...goalLinks().map(([id,n])=>[id,'口座の残高: '+n])],f.link)}</select></label>${f.link?'':`<label class="f wide">いま貯まっている金額(円)<input type="text" inputmode="numeric" data-gf="base" value="${esc(f.base)}" placeholder="0"></label>`}</div><div style="margin-top:8px"><button class="btn" data-act="g-add">作る</button></div></div>`;
   return list+add;
 }
+const MO=[['quick','よく使う取引'],['form','取引を入力'],['spend','支出の内訳'],['budget','予算管理'],['fixed','毎月の支払予定'],['compare','前月比'],['cal','カレンダー'],['list','取引一覧'],['bal','残高'],['memo','この月のメモ']];
+function moOrder(){
+  const ids=MO.map(x=>x[0]),sv=Array.isArray(S.settings.monthOrder)?S.settings.monthOrder.filter(i=>ids.includes(i)):[];
+  return [...new Set([...sv,...ids])];
+}
+const moHidden=id=>!!(S.settings.monthHide&&S.settings.monthHide[id])&&!(id==='form'&&ui.editing);
+function monthBlocks(ym){
+  const H={quick:()=>quickHtml(),form:()=>formHtml(),spend:()=>`<div class="grid2" style="margin-bottom:12px">${spendHtml(ym)}</div>`,budget:()=>budgetHtml(ym),fixed:()=>fixedHtml(ym),compare:()=>compareHtml(ym),cal:()=>calHtml(ym),list:()=>listHtml(ym),bal:()=>balanceHtml(ym),memo:()=>`<div class="card"><h2>この月のメモ</h2><textarea data-ch="monthmemo" placeholder="気づいたこと、来月への反省など">${esc(S.memos[ym]||'')}</textarea></div>`};
+  const o=moOrder().filter(id=>!moHidden(id));let out='';
+  for(let i=0;i<o.length;i++){
+    const id=o[i],nx=o[i+1];
+    if((id==='budget'&&nx==='fixed')||(id==='fixed'&&nx==='budget')){out+=`<div class="grid2" style="margin-bottom:12px">${H[id]()}${H[nx]()}</div>`;i++;continue}
+    out+=(id==='budget'||id==='fixed')?`<div class="grid2" style="margin-bottom:12px">${H[id]()}</div>`:H[id]();
+  }
+  return out||'<div class="card"><div class="empty">表示するカードがありません。設定タブの「月次画面の並べ替え」で表示を戻せます。</div></div>';
+}
+function orderHtml(){
+  const o=moOrder(),nm=Object.fromEntries(MO);
+  const rows=o.map((id,i)=>`<div class="hrow"><label class="row" style="cursor:pointer;gap:8px"><input type="checkbox" data-ch="mo-show" data-id="${id}" ${S.settings.monthHide&&S.settings.monthHide[id]?'':'checked'}><span>${esc(nm[id])}</span></label><span style="display:flex;gap:6px"><button class="iconbtn" data-act="mo-move" data-id="${id}" data-d="-1" aria-label="上へ" ${i===0?'disabled':''}>↑</button><button class="iconbtn" data-act="mo-move" data-id="${id}" data-d="1" aria-label="下へ" ${i===o.length-1?'disabled':''}>↓</button></span></div>`).join('');
+  return `<div class="card"><h2>月次画面の並べ替え</h2><div class="muted" style="margin-bottom:6px">「月次」タブのカードを、↑↓で並べ替えられます。チェックを外したカードは、非表示になります。</div>${rows}<div style="margin-top:8px"><button class="btn ghost" data-act="mo-reset">元の並びに戻す</button></div></div>`;
+}
+function prHtml(){return `<div class="prbox"><div class="prhd"><span class="prtag">PR</span><b>みんなのクチコミから、あなたにぴったりのクレジットカードを見つけよう</b></div><div class="prsub">ランキングやクチコミを見比べて、いくつかの質問に答えるだけで、自分に合うクレジットカードを探せます。</div><a class="prbtn" href="https://crecamon.com/" target="_blank" rel="noopener noreferrer sponsored">「くれかもん」でカードを探す ›</a></div>`}
+const APP_VER='v1.0';
+function noticeHtml(){return `<div class="card"><h2>ご利用にあたって</h2><ul class="note"><li>入力した内容は、この端末にだけ保存されます。</li><li>ブラウザの履歴やサイトデータを消すと、入力した内容も消えます。大事な記録は、ときどきCSVで保存しておくと安心です。</li><li>計算結果は目安です。家計や資産の判断は、ご自身の責任でお願いします。</li></ul><details class="hist"><summary>バージョン ${APP_VER}・更新履歴</summary><div class="histbody"><b>${APP_VER}(2026年12月5日)</b><br>公開しました。カレンダー、取引の一覧と検索、予算管理、毎月の支払予定、買い物リストと定番品、貯金目標、使用量の記録、自動バックアップ、月次画面の並べ替えが使えます。</div></details><div class="copy">© 2026 kimakura</div></div>`}
 function monthView(){
   const ym=ui.ym,s=summary(ym),e=endBal(ym),total=sumAcc(e);
   const tiles=`<div class="tiles"><div class="tile"><div class="l">収入</div><div class="v pos">${fmt(s.inc)}</div></div><div class="tile"><div class="l">支出</div><div class="v">${fmt(s.exp)}</div></div><div class="tile"><div class="l">収支</div><div class="v ${s.net<0?'neg':'pos'}">${fmt(s.net)}</div></div><div class="tile"><div class="l">現在の資産合計</div><div class="v">${fmt(total)}</div></div></div>`;
-  return `<div class="monthnav"><button data-act="pm" data-d="-1" aria-label="前の月">◀</button><div class="m">${ymLabel(ym)}</div><button data-act="pm" data-d="1" aria-label="次の月">▶</button></div>${tiles}${quickHtml()}${formHtml()}<div class="grid2" style="margin-bottom:12px">${spendHtml(ym)}</div><div class="grid2" style="margin-bottom:12px">${budgetHtml(ym)}${fixedHtml(ym)}</div>${compareHtml(ym)}${calHtml(ym)}${listHtml(ym)}${balanceHtml(ym)}<div class="card"><h2>この月のメモ</h2><textarea data-ch="monthmemo" placeholder="気づいたこと、来月への反省など">${esc(S.memos[ym]||'')}</textarea></div>`;
+  return `<div class="monthnav"><button data-act="pm" data-d="-1" aria-label="前の月">◀</button><div class="m">${ymLabel(ym)}</div><button data-act="pm" data-d="1" aria-label="次の月">▶</button></div>${tiles}${monthBlocks(ym)}`;
 }
 function yearView(){
   const Y=ui.year,months=Array.from({length:12},(_,i)=>Y+'-'+pad(i+1));
@@ -1054,8 +1195,38 @@ function yearView(){
   <div class="card"><h2>メモ検索<small>キーワードを含む収支を月ごとに合計</small></h2><input type="text" data-ch="memoq" value="${esc(q)}" placeholder="例 ガソリン"><div class="wrap" style="margin-top:8px">${q?`<table>${head}${memoRow}</table>`:''}</div></div>`;
 }
 function setRow(list,type,i,extra){return ''}
+const afCard=()=>`<div class="card afcard"><h2>広告について</h2><div class="afn">Amazonのアソシエイトとして、当サイトは適格販売により収入を得ています。Amazon・楽天・Yahoo!ショッピングのリンクは広告(アフィリエイト)を含みます。</div></div>`;
+function fixedCardHtml(){
+  const st=S.settings;
+  const catsFor=k=>(k==='income'?st.incomeCats:st.expenseCats).map(c=>[c,c]);
+  const xf=ui.fxForm=ui.fxForm||{name:'',amount:'',day:'',auto:false,kind:'expense',cat:'',src:''};
+  const fixXf=()=>{const cl=catsFor(xf.kind).map(x=>x[0]);if(!cl.includes(xf.cat))xf.cat=cl[0]||'';const sl=recSrcList(xf.kind);if(!sl.includes(xf.src))xf.src=sl[0]||''};fixXf();
+  const kindOpts=sel=>opt([['expense','支出'],['income','収入']],sel);
+  const autoFields=(o,mk)=>`<label class="f">区分<select ${mk('kind')}>${kindOpts(o.kind)}</select></label><label class="f">カテゴリ<select ${mk('cat')}>${opt(catsFor(o.kind),o.cat)}</select></label><label class="f wide">${o.kind==='income'?'入金先':'支払方法'}<select ${mk('src')}>${opt(recSrcList(o.kind).map(x=>[x,accName(x)]),o.src)}</select></label>`;
+  const t=todayStr();
+  const edit=f=>`<div class="kedit"><div class="formgrid" style="margin-top:0"><label class="f wide">名前<input type="text" data-ch="fx-name" data-id="${f.id}" value="${esc(f.name)}"></label><label class="f">金額(円)<input type="text" inputmode="numeric" data-ch="fx-amt" data-id="${f.id}" value="${f.amount}"></label><label class="f">毎月の日<input type="text" inputmode="numeric" data-ch="fx-day" data-id="${f.id}" value="${f.day||''}"></label><label class="row" style="cursor:pointer;grid-column:1/-1"><input type="checkbox" data-ch="fx-auto" data-id="${f.id}" ${f.auto?'checked':''}><span>この日に自動で取引に入れる</span></label>${f.auto?autoFields(f,k=>`data-ch="fx-${k}" data-id="${f.id}"`)+`<label class="row" style="cursor:pointer;grid-column:1/-1"><input type="checkbox" data-ch="fx-var" data-id="${f.id}" ${f.varAmt?'checked':''}><span>金額は毎月入力する(給与など)。自動では入れず、月次で金額を入れます</span></label>`:''}</div><div style="text-align:right;margin-top:8px"><button class="iconbtn" data-act="fx-del" data-id="${f.id}">削除</button></div></div>`;
+  const list=[...S.fixed].sort((a,b)=>(a.day||99)-(b.day||99));
+  const inc=list.filter(f=>f.kind==='income').reduce((a,f)=>a+f.amount,0),exp=list.filter(f=>f.kind!=='income').reduce((a,f)=>a+f.amount,0);
+  const row=f=>{
+    const open=ui.kOpen==='fix:'+f.id,isInc=f.kind==='income';
+    const bits=[];
+    if(f.auto)bits.push(f.varAmt?'金額は毎月入力':'自動入力');
+    bits.push(f.day>0?'毎月'+f.day+'日':'日付なし');
+    if(f.auto)bits.push(f.cat+'・'+accName(f.src));
+    let nx='';
+    if(f.day>0){const td=Number(t.slice(8)),df=Math.min(f.day,lastDay(t.slice(0,7)))-td;nx=df<0?'':df===0?'・今日':'・あと'+df+'日'}
+    return `<div class="krow"><button class="khead" data-act="k-open" data-kind="fix" data-id="${f.id}"><div class="kn"><b>${esc(f.name)}</b>${isInc?'<span class="itag okk">収入</span>':''}<div class="ksub">${esc(bits.join('・'))}${nx}</div></div><span class="kamt ${isInc?'pos':''}">${isInc?'+':''}${fmt(f.amount)}<small>/月${f.varAmt?'・目安':''}</small></span><span class="muted">${open?'▲':'▼'}</span></button>${open?edit(f):''}</div>`};
+  const autoSw=`<label class="row" style="margin-bottom:10px;cursor:pointer"><input type="checkbox" data-ch="autorec" ${st.autoRec===false?'':'checked'}><span>今月を開いたとき、日付が来た「自動」の分を自動で入力する</span></label>`;
+  const sum=`<div class="ksum"><div><small>毎月の支出(${list.filter(f=>f.kind!=='income').length}件)</small><b>${fmt(exp)}</b></div><div><small>毎月の収入(${list.filter(f=>f.kind==='income').length}件)</small><b>${fmt(inc)}</b></div></div>`;
+  const add=ui.kAddFix?`<div class="card"><h2>固定費を追加<small><button class="iconbtn" data-act="k-addtoggle" data-id="fix">閉じる</button></small></h2><div class="formgrid" style="margin-top:0"><label class="f wide">名前(例 家賃・給与)<input type="text" data-xf="name" value="${esc(xf.name)}"></label><label class="f">金額(円)<input type="text" inputmode="numeric" data-xf="amount" value="${esc(xf.amount)}" placeholder="例 60000"></label><label class="f">毎月の日<input type="text" inputmode="numeric" data-xf="day" value="${esc(xf.day)}"></label><label class="row" style="cursor:pointer;grid-column:1/-1"><input type="checkbox" data-ch="xf-auto" ${xf.auto?'checked':''}><span>この日に自動で取引に入れる</span></label>${xf.auto?autoFields(xf,k=>k==='kind'?'data-ch="xf-kind"':`data-xf="${k}"`)+`<label class="row" style="cursor:pointer;grid-column:1/-1"><input type="checkbox" data-ch="xf-var" ${xf.varAmt?'checked':''}><span>金額は毎月入力する(給与など)。自動では入れず、月次で金額を入れます</span></label>`:''}</div><div style="margin-top:8px"><button class="btn" data-act="fx-add">追加する</button></div></div>`:`<button class="btn iaddbtn" data-act="k-addtoggle" data-id="fix">＋ 固定費を追加</button>`;
+  const body=list.length?`<div class="card"><h2>毎月の固定費<small>日付が近い順</small></h2>${autoSw}${sum}${list.map(row).join('')}<div class="muted" style="margin-top:8px">毎月の支払予定として月次タブに並びます。「自動で取引に入れる」を付けると、その日に取引として入力されます(付けなければ、支払ったらチェックするだけです)。31日など月末にない日は、その月の末日に入ります。</div></div>`:`<div class="card"><b>固定費を登録しましょう</b><div class="muted" style="margin-top:4px">家賃・通信費・給与など、毎月決まって出入りするお金を登録します。月次タブで、支払ったかどうかをチェックできます。</div></div>`;
+  const rec=add+body;
+  return rec;
+}
 function settingsView(){
   const st=S.settings;
+  const kindOpts=sel=>opt([['expense','支出'],['income','収入']],sel);
+  const autoFields=(o,mk)=>`<label class="f">区分<select ${mk('kind')}>${kindOpts(o.kind)}</select></label><label class="f">カテゴリ<select ${mk('cat')}>${opt(catsFor(o.kind),o.cat)}</select></label><label class="f wide">${o.kind==='income'?'入金先':'支払方法'}<select ${mk('src')}>${opt(recSrcList(o.kind).map(x=>[x,accName(x)]),o.src)}</select></label>`;
   const catList=(type,label)=>{const arr=type==='income'?st.incomeCats:st.expenseCats;return `<div class="card"><h2>${label}カテゴリ</h2>${arr.map((c,i)=>`<div class="setrow"><input type="text" value="${esc(c)}" data-ch="cat-rename" data-type="${type}" data-i="${i}"><button class="iconbtn" data-act="cat-del" data-type="${type}" data-i="${i}">削除</button></div>`).join('')}<div class="setrow"><input type="text" id="new-${type}" placeholder="新しいカテゴリ名"><button class="btn sm" data-act="cat-add" data-type="${type}">追加</button></div><div class="muted">名前を変えると、過去の取引のカテゴリ名も一緒に変わります。取引があるカテゴリは削除できません。</div></div>`};
   const budgets=`<div class="card"><h2>月の予算<small>0または空欄で予算なし</small></h2>${st.expenseCats.map(c=>`<div class="setrow"><span>${esc(c)}</span><input type="text" inputmode="numeric" style="width:120px;text-align:right" data-ch="budget" data-cat="${esc(c)}" value="${S.budgets[c]||''}" placeholder="円"></div>`).join('')}</div>`;
   const cashless=`<div class="card"><h2>電子マネー・ポイント<small>${st.cashless.length}件</small></h2>${st.cashless.map((c,i)=>`<div class="setrow three"><input type="text" value="${esc(c.name)}" data-ch="cl-name" data-i="${i}" placeholder="電子マネー名"><input type="text" value="${esc(c.point)}" data-ch="cl-point" data-i="${i}" placeholder="ポイント名"><button class="iconbtn" data-act="cl-del" data-i="${i}">削除</button></div>`).join('')}<div class="setrow three"><input type="text" id="new-cl-n" placeholder="電子マネー名"><input type="text" id="new-cl-p" placeholder="ポイント名"><button class="btn sm" data-act="cl-add">追加</button></div><div class="muted">左が電子マネー(交通系IC・QR決済など)の名前、右がポイント名(なければ空欄)。追加するとすぐ入力フォームと残高欄に出ます。取引がある電子マネーは削除できません。</div></div>`;
@@ -1064,13 +1235,6 @@ function settingsView(){
   const accCards=accCard('cards','クレジットカード','右の選択欄が引き落とされる口座です。カード払いの支出は、翌月に引落口座から差し引かれます。取引があるカードは削除できません。',true)+accCard('banks','銀行口座','給与の入金や引き落としに使う口座です。事業用などは「残高に出さない」にすると、残高の一覧と資産合計から外れます(取引の入力では選べます)。最低1つ必要です。取引があるものや、カードの引落口座に使っているものは削除できません。',false)+accCard('brokers','証券口座','口座から証券口座へ「移動」で入金すると、積立額が残高に出ます(収支には入りません)。取引があるものは削除できません。',false);
   const listEd=(arr,key,label)=>`<div class="card"><h2>${label}</h2>${arr.map(f=>`<div class="setrow three"><input type="text" value="${esc(f.name)}" data-ch="${key}-name" data-id="${f.id}"><input type="text" inputmode="numeric" style="text-align:right" value="${f.amount}" data-ch="${key}-amt" data-id="${f.id}"><button class="iconbtn" data-act="${key}-del" data-id="${f.id}">削除</button></div>`).join('')}<div class="setrow three"><input type="text" id="new-${key}-n" placeholder="名前"><input type="text" inputmode="numeric" id="new-${key}-a" placeholder="月額(円)" style="text-align:right"><button class="btn sm" data-act="${key}-add">追加</button></div></div>`;
   const catsFor=k=>(k==='income'?st.incomeCats:st.expenseCats).map(c=>[c,c]);
-  const xf=ui.fxForm=ui.fxForm||{name:'',amount:'',day:'',auto:false,kind:'expense',cat:'',src:''};
-  const fixXf=()=>{const cl=catsFor(xf.kind).map(x=>x[0]);if(!cl.includes(xf.cat))xf.cat=cl[0]||'';const sl=recSrcList(xf.kind);if(!sl.includes(xf.src))xf.src=sl[0]||''};fixXf();
-  const kindOpts=sel=>opt([['expense','支出'],['income','収入']],sel);
-  const autoFields=(o,mk)=>`<label class="f">区分<select ${mk('kind')}>${kindOpts(o.kind)}</select></label><label class="f">カテゴリ<select ${mk('cat')}>${opt(catsFor(o.kind),o.cat)}</select></label><label class="f wide">${o.kind==='income'?'入金先':'支払方法'}<select ${mk('src')}>${opt(recSrcList(o.kind).map(x=>[x,accName(x)]),o.src)}</select></label>`;
-  const fxRows=S.fixed.map(f=>`<div class="card" style="background:var(--surface-2);margin-bottom:8px;padding:10px"><div class="formgrid" style="margin-top:0"><label class="f wide">名前(例 家賃・動画配信・給与)<input type="text" data-ch="fx-name" data-id="${f.id}" value="${esc(f.name)}"></label><label class="f">金額(円)<input type="text" inputmode="numeric" data-ch="fx-amt" data-id="${f.id}" value="${f.amount}"></label><label class="f">毎月の日<input type="text" inputmode="numeric" data-ch="fx-day" data-id="${f.id}" value="${f.day||''}"></label><label class="row wide" style="cursor:pointer"><input type="checkbox" data-ch="fx-auto" data-id="${f.id}" ${f.auto?'checked':''}><span>この日に自動で取引に入れる</span></label>${f.auto?autoFields(f,k=>`data-ch="fx-${k}" data-id="${f.id}"`):''}</div><div style="text-align:right"><button class="iconbtn" data-act="fx-del" data-id="${f.id}">削除</button></div></div>`).join('');
-  const fxAdd=`<div class="card" style="margin-bottom:0;padding:10px"><div class="muted" style="margin-bottom:4px">新しく登録</div><div class="formgrid" style="margin-top:0"><label class="f wide">名前(例 家賃・動画配信・給与)<input type="text" data-xf="name" value="${esc(xf.name)}"></label><label class="f">金額(円)<input type="text" inputmode="numeric" data-xf="amount" value="${esc(xf.amount)}" placeholder="例 60000"></label><label class="f">毎月の日<input type="text" inputmode="numeric" data-xf="day" value="${esc(xf.day)}"></label><label class="row wide" style="cursor:pointer"><input type="checkbox" data-ch="xf-auto" ${xf.auto?'checked':''}><span>この日に自動で取引に入れる</span></label>${xf.auto?autoFields(xf,k=>k==='kind'?'data-ch="xf-kind"':`data-xf="${k}"`):''}</div><div style="margin-top:8px"><button class="btn sm" data-act="fx-add">登録する</button></div></div>`;
-  const rec=`<div class="card"><h2>固定費・サブスク・自動入力<small>${S.fixed.length}件</small></h2><label class="row" style="margin-bottom:10px;cursor:pointer"><input type="checkbox" data-ch="autorec" ${st.autoRec===false?'':'checked'}><span>今月を開いたとき、日付が来た「自動」の分を自動で入力する</span></label>${fxRows}${fxAdd}<div class="muted" style="margin-top:6px">毎月の支払予定として月次タブに並びます。「自動で取引に入れる」を付けると、その日に取引として入力されます(付けなければ、支払ったらチェックするだけです)。31日など月末にない日は、その月の末日に入ります。自動で入ったあとに取引を削除しても、同じ月に二重には入りません。</div></div>`;
   const qf=ui.qForm=ui.qForm||{label:'',kind:'expense',cat:'',src:'',amount:''};
   {const cl=catsFor(qf.kind).map(x=>x[0]);if(!cl.includes(qf.cat))qf.cat=cl[0]||'';const sl=recSrcList(qf.kind);if(!sl.includes(qf.src))qf.src=sl[0]||''}
   const qRows=S.quick.map(x=>`<div class="setrow three" style="grid-template-columns:1fr 100px auto"><div style="min-width:0"><input type="text" value="${esc(x.label)}" data-ch="q-label" data-id="${x.id}"><div class="muted" style="margin-top:2px">${esc((KIND[x.kind]||'')+'・'+x.cat+'・'+accName(x.src))}</div></div><input type="text" inputmode="numeric" style="text-align:right" value="${x.amount||''}" placeholder="金額" data-ch="q-amt" data-id="${x.id}"><button class="iconbtn" data-act="q-del" data-id="${x.id}">削除</button></div>`).join('');
@@ -1083,14 +1247,14 @@ function settingsView(){
   const mAdd=`<div class="card" style="margin-bottom:0;padding:10px"><div class="muted" style="margin-bottom:4px">新しく登録</div><div class="formgrid" style="margin-top:0"><label class="f">名前(例 灯油)<input type="text" data-mf="name" value="${esc(mf.name)}"></label><label class="f">単位(例 L)<input type="text" data-mf="unit" value="${esc(mf.unit)}"></label><label class="f wide">支出にも入れるときのカテゴリ<select data-mf="cat">${opt(exCats,mf.cat)}</select></label><label class="row wide" style="cursor:pointer"><input type="checkbox" data-ch="mf-odo" ${mf.odo?'checked':''}><span>走行距離メーターも記録して燃費を出す(ガソリン向け)</span></label></div><div style="margin-top:8px"><button class="btn sm" data-act="m-add">登録する</button></div></div>`;
   const meters=`<div class="card"><h2>使用量の記録<small>${S.meters.length}件</small></h2>${mRows}${mAdd}<div class="muted" style="margin-top:6px">使用量タブで記録するもの(電気・ガス・水道・ガソリンなど)を登録します。記録があるものは削除できません。</div></div>`;
   const data=`<div class="card"><h2>表示とデータ</h2><label class="row" style="margin-bottom:12px;cursor:pointer"><input type="checkbox" data-ch="showhelp" ${st.hideHelp?'':'checked'}><span>画面の右上に「使い方」ボタンを表示する</span></label><label class="f" style="margin-bottom:12px">アプリを開いたとき<select data-ch="startact">${opt([['','いつもの画面'],['focus','入力欄の金額に合わせる'],['voice','「話して登録」を開く']],st.startAct||'')}</select></label><div class="row"><button class="btn ghost" data-act="csv">取引をCSVで保存</button><button class="btn ghost" data-act="csv-copy">CSVをコピー</button><button class="btn ghost" data-act="sync-now">今すぐ同期</button><button class="btn ghost" data-act="ask" data-what="clear-tx">取引をすべて削除</button><button class="btn ghost" data-act="ask" data-what="reset">設定も含めて初期状態に戻す</button></div><div class="muted" style="margin-top:8px">同じアカウントでログインしてこのページを開くと、スマホとパソコンで同じ内容が同期されます。画面右上に「同期済み」と出ていれば保存できています(同期できない環境では、この端末のブラウザにだけ保存されます)。大切な月は「CSVで保存」で控えも取れます。「取引をすべて削除」でも、設定(カテゴリ・予算・固定費など)は残ります。</div></div>`;
-  return `<div class="grid2" style="margin-bottom:12px">${catList('expense','支出')}${catList('income','収入')}</div><div class="grid2" style="margin-bottom:12px">${budgets}<div>${cashless}${accCards}</div></div>${quick}${rec}${meters}${data}${bkHtml()}${importHtml()}`;
+  return `<div class="grid2" style="margin-bottom:12px">${catList('expense','支出')}${catList('income','収入')}</div><div class="grid2" style="margin-bottom:12px">${budgets}<div>${cashless}${accCards}</div></div>${quick}${meters}${data}${orderHtml()}${bkHtml()}${noticeHtml()}${importHtml()}${afCard()}`;
 }
 function helpView(){
   return `<div class="card help"><h2>使い方<button class="btn ghost sm" data-act="help-hide">この「使い方」ボタンを消す</button></h2>
   <h3>1. 設定をととのえる</h3><p>「設定」タブで、カテゴリ・月の予算・電子マネー・ポイント名(追加もできます)・クレジットカード・銀行口座・証券口座・固定費(サブスクもここ)を自分用に書き換えます。</p>
   <h3>2. 月初の残高を入れる(最初の1回だけ)</h3><p>「月次」タブの「残高」で、始める月の月初の現金・電子マネー・口座の残高を入力します。翌月からは前月の残高が自動で入ります。</p>
   <h3>3. 毎日の入力</h3><ul><li><b>支出・収入</b>:日付・カテゴリ・支払方法・金額を入れて「追加する」。</li><li><b>移動</b>:口座から現金を引き出したとき、電子マネーにチャージしたときなど(電子マネーは設定タブでいくつでも追加できます)。収支には入らず、残高だけが動きます。</li><li><b>ポイント</b>:電子マネーのポイント付与を残高に足します。</li><li><b>カード払い</b>:支払方法でカードを選ぶと、そのカードの引落口座から翌月に引き落とされる扱いになります。明細と合わせたら「照合」にチェック。</li><li><b>証券口座</b>:口座から証券口座へ「移動」で入金すると、積立額が残高に出ます。</li></ul>
-  <h3>4. 毎月の支払予定と自動入力</h3><p>設定タブで家賃・サブスク・給与などを登録します。「自動で取引に入れる」を付けると、今月を開いたときに日付が来た分が自動で入ります。付けなければ、月次タブで支払ったらチェックするだけです。</p>
+  <h3>4. 毎月の支払予定と自動入力</h3><p>「固定費」タブで家賃・給与などを登録します。サブスクは、同じタブの「サブスク」で一覧にできます。「自動で取引に入れる」を付けると、今月を開いたときに日付が来た分が自動で入ります。付けなければ、月次タブで支払ったらチェックするだけです。</p>
   <h3>5. よく使う取引</h3><p>入力フォームの「よく使う取引に登録」や、取引一覧の「登録」で、コンビニや電車代などを登録します。月次タブの上にボタンが並び、タップするだけで入力できます。取引一覧の「コピー」は、同じ内容をフォームに入れて日付や金額だけ直したいときに使います。</p>
   <h3>6. 割引の計算</h3><p>「買い物」タブの「割引・単価の計算」に、定価・割引率・内容量・ポイント還元を入れると、割引後の支払額と、1gあたりなどの単価が出ます。</p>
   <h3>7. 定番品</h3><p>「定番品」タブに、洗剤やトイレットペーパーなどのよく買うものを登録します。買うたびに店・支払額・内容量・割引率・獲得ポイントを記録すると、実質単価と底値が自動で出ます。店頭で「価格チェック」に価格と内容量を入れると、目標単価以下かどうかが分かります。買わなかった価格も記録できます。「買い物リストに入れる」で、すぐに買い物リストへ入れられます。</p>
@@ -1109,13 +1273,13 @@ function dialog(){
 }
 function render(){
   const app=$('#app');
-  const tabs=[['month','月次'],['year','年間'],['usage','使用量'],['shop','買い物'],['items','定番品'],['goals','貯金<br>目標']];
+  const tabs=[['month','月次'],['year','年間'],['usage','使用量'],['shop','買い物'],['items','定番品'],['keep','固定費'],['goals','貯金<br>目標']];
   const mini=[['settings','設定'],['help','使い方']].filter(m=>!(m[0]==='help'&&S.settings.hideHelp&&ui.tab!=='help'));
-  const body=ui.tab==='month'?monthView():ui.tab==='year'?yearView():ui.tab==='usage'?usageView():ui.tab==='shop'?shopView():ui.tab==='items'?itemsView():ui.tab==='goals'?goalsView():ui.tab==='settings'?settingsView():helpView();
+  const body=ui.tab==='month'?monthView():ui.tab==='year'?yearView():ui.tab==='usage'?usageView():ui.tab==='shop'?shopView():ui.tab==='items'?itemsView():ui.tab==='goals'?goalsView():ui.tab==='keep'?keepView():ui.tab==='settings'?settingsView():helpView();
   const st=STATUS[ui.status]||STATUS.local;
   const ae=document.activeElement,keep=ae&&ae.dataset&&(ae.dataset.ch||ae.id)?{ch:ae.dataset.ch,id:ae.id}:null;
   const tn=app.querySelector('nav.tabs'),tsl=tn?tn.scrollLeft:0,qs=app.querySelector('#qsw'),qsl=qs?qs.scrollLeft:0;
-  app.innerHTML=`<header class="top"><h1>家計簿</h1><div class="hdr-r"><span id="savechip" class="chip ${st[1]}">${st[0]}</span>${mini.map(([k,l])=>`<button data-act="tab" data-k="${k}" class="mini ${ui.tab===k?'on':''}">${l}</button>`).join('')}${S.settings.sampleCleared?'':'<button data-act="ask" data-what="clear-sample" class="mini clr">サンプル消去</button>'}</div></header><nav class="tabs">${tabs.map(([k,l])=>`<button data-act="tab" data-k="${k}" class="${ui.tab===k?'on':''}">${l}</button>`).join('')}</nav>${body}${dialog()}${ui.toast?`<div class="toast">${esc(ui.toast)}</div>`:''}`;
+  app.innerHTML=`<header class="top"><h1>家計簿</h1><div class="hdr-r"><span id="savechip" class="chip ${st[1]}">${st[0]}</span>${mini.map(([k,l])=>`<button data-act="tab" data-k="${k}" class="mini ${ui.tab===k?'on':''}">${l}</button>`).join('')}${S.settings.sampleCleared?'':'<button data-act="ask" data-what="clear-sample" class="mini clr">サンプル消去</button>'}</div></header><nav class="tabs">${tabs.map(([k,l])=>`<button data-act="tab" data-k="${k}" class="${ui.tab===k?'on':''}">${l}</button>`).join('')}</nav>${body}${prHtml()}${dialog()}${ui.toast?`<div class="toast">${esc(ui.toast)}</div>`:''}`;
   const qs2=app.querySelector('#qsw');if(qs2)qs2.scrollLeft=qsl;
   const tn2=app.querySelector('nav.tabs');if(tn2){tn2.scrollLeft=tsl;const on=tn2.querySelector('button.on');if(on){const l=on.offsetLeft,r=l+on.offsetWidth;if(l<tsl||r>tsl+tn2.clientWidth)tn2.scrollLeft=Math.max(0,Math.min(tsl,l-8)>=0&&l<tsl?l-8:r-tn2.clientWidth+8)}}
   saveUi();
@@ -1166,19 +1330,72 @@ function parseCsv(text,delim){
   return rows.filter(r=>r.some(x=>x.trim()!==''));
 }
 const txKey=x=>[x.date,x.kind,x.amount,x.memo||'',x.cat||'',x.src||'',x.from||'',x.to||''].join('|');
+function convertForeign(rows){
+  if(!rows.length)return null;
+  const hd=rows[0].map(x=>(x||'').replace(/^﻿/,'').trim());
+  const ix=names=>{for(const n of names){const i=hd.indexOf(n);if(i>=0)return i}return -1};
+  const di=ix(['日付','日にち','取引日','年月日','date','Date']);
+  if(di<0||hd.includes('移動元'))return null;
+  const acc=ui.impAcc||'現金';
+  const toN=v=>{const n=parseFloat(String(v==null?'':v).replace(/[,，¥円\s]/g,''));return isFinite(n)?n:0};
+  const norm=s=>{const m=/^(\d{4})[\/\-.](\d{1,2})[\/\-.](\d{1,2})/.exec((s||'').trim());return m?m[1]+'-'+pad(+m[2])+'-'+pad(+m[3]):(s||'')};
+  const join=(r,idx)=>idx.filter(i=>i>=0).map(i=>(r[i]||'').trim()).filter(Boolean).join(' / ');
+  const out=[];let skipT=0,skipX=0;
+  const push=(d,k,cat,amt,memo,ln)=>out.push([d,k==='income'?'収入':'支出',cat||'未分類',acc,'','',String(Math.abs(Math.round(amt))),memo,ln]);
+  const note=()=>[skipT?'振替'+skipT+'件を除く':'',skipX?'計算対象外'+skipX+'件を除く':''].filter(Boolean).join('・');
+  const body=rows.slice(1);
+  if(hd.includes('計算対象')&&hd.includes('金額(円)')){
+    const t=ix(['計算対象']),a=ix(['金額(円)']),big=ix(['大項目']),n=ix(['内容']),m=ix(['メモ']),tr=ix(['振替']);
+    body.forEach((r,i)=>{
+      if((r[t]||'').trim()==='0'){skipX++;return}
+      if(tr>=0&&(r[tr]||'').trim()==='1'){skipT++;return}
+      const amt=toN(r[a]);if(!amt)return;
+      push(norm(r[di]),amt>0?'income':'expense',big>=0?(r[big]||'').trim():'',amt,join(r,[n,m]),i+2);
+    });
+    return {rows:out,label:'Money Forward ME',skipNote:note()};
+  }
+  if(hd.includes('方法')&&hd.includes('カテゴリ')&&hd.includes('支出')&&hd.includes('収入')){
+    const me=ix(['方法']),ca=ix(['カテゴリ']),it=ix(['品目']),sh=ix(['お店']),mm=ix(['メモ']),inc=ix(['収入']),exp=ix(['支出']);
+    body.forEach((r,i)=>{
+      const k=(r[me]||'').trim();
+      if(k==='transfer'||k==='振替'){skipT++;return}
+      const isInc=k==='income'||k==='収入',amt=toN(r[isInc?inc:exp]);if(!amt)return;
+      push(norm(r[di]),isInc?'income':'expense',(r[ca]||'').trim(),amt,join(r,[it,sh,mm]),i+2);
+    });
+    return {rows:out,label:'Zaim',skipNote:note()};
+  }
+  const ai=ix(['金額','金額(円)','amount','Amount']),oi=ix(['支出','出金','出金額','お支払金額']),ii=ix(['収入','入金','入金額']),ki=ix(['収支','区分','種別','収支区分']);
+  if(ai<0&&oi<0&&ii<0)return null;
+  const ci=ix(['大項目','カテゴリ','カテゴリー','項目','費目']);
+  const mi=[ix(['内容','摘要','取引内容']),ix(['品目','店名','お店']),ix(['メモ','備考'])];
+  body.forEach((r,i)=>{
+    let kind='',amt=0;
+    if(oi>=0||ii>=0){const o=oi>=0?toN(r[oi]):0,n=ii>=0?toN(r[ii]):0;if(o>0){kind='expense';amt=o}else if(n>0){kind='income';amt=n}}
+    else{
+      amt=toN(r[ai]);const kt=ki>=0?(r[ki]||''):'';
+      kind=/収入|入金/.test(kt)?'income':/支出|出金/.test(kt)?'expense':(amt>=0?'income':'expense');
+      if(/収入|入金|支出|出金/.test(kt)===false&&ki<0&&amt>0)kind='income';
+    }
+    if(!amt)return;
+    push(norm(r[di]),kind,ci>=0?(r[ci]||'').trim():'',amt,join(r,mi),i+2);
+  });
+  return {rows:out,label:'ほかのアプリのCSV',skipNote:note()};
+}
 function analyzeCsv(text){
   const firstLine=text.replace(/^\ufeff/,'').split(/\r?\n/,1)[0]||'';
   const delim=(firstLine.includes('\t')&&!firstLine.includes(','))?'\t':',';
   const rows=parseCsv(text,delim);
   let off=1;
-  if(rows.length&&rows[0][0].replace(/\s/g,'').includes('日付')){rows.shift();off=2}
+  const fx=convertForeign(rows);
+  if(fx){rows.splice(0,rows.length,...fx.rows);off=2}
+  else if(rows.length&&rows[0][0].replace(/\s/g,'').includes('日付')){rows.shift();off=2}
   const cashL=()=>[{id:'cash',name:'現金'}];
   const find=(n,roles)=>{n=(n||'').trim();for(const r of roles){const f=r().find(x=>x.name===n);if(f)return f.id}return null};
   const R={exp:[cashL,cards,banks,wallets],inc:[banks,cashL,wallets],mv:[cashL,banks,wallets,brokers],pt:[wallets]};
   const KM={'収入':'income','支出':'expense','移動':'transfer','ポイント':'point'};
   const items=[],errors=[],nc={income:new Set(),expense:new Set()};
   rows.forEach((r,i)=>{
-    const line=i+off,bad=m=>errors.push('行'+line+': '+m);
+    const line=r[8]||(i+off),bad=m=>errors.push('行'+line+': '+m);
     const m=/^(\d{4})[\/\-.](\d{1,2})[\/\-.](\d{1,2})/.exec((r[0]||'').trim());
     if(!m)return bad('日付が読み取れません');
     const mo=Number(m[2]),dy=Number(m[3]);
@@ -1212,7 +1429,7 @@ function analyzeCsv(text){
   const have={};S.tx.forEach(x=>{const k=txKey(x);have[k]=(have[k]||0)+1});
   let dup=0;const fresh=[];
   items.forEach(x=>{const k=txKey(x);if(have[k]>0){have[k]--;dup++}else fresh.push(x)});
-  return {items,fresh,dup,errors,newCats:{income:[...nc.income],expense:[...nc.expense]}};
+  return {label:fx?fx.label:'',skipNote:fx?fx.skipNote:'',items,fresh,dup,errors,newCats:{income:[...nc.income],expense:[...nc.expense]}};
 }
 function applyImport(mode){
   const im=ui.imp;if(!im)return;
@@ -1235,16 +1452,16 @@ async function readCsvFile(file){
 }
 function startImport(text){
   if(!text||!text.trim()){toast('CSVの内容が空です');return}
-  ui.imp=analyzeCsv(text);render();
+  ui.impRaw=text;ui.imp=analyzeCsv(text);render();
 }
 function importHtml(){
   const im=ui.imp;
   let prev='';
   if(im){
     const nc=[...im.newCats.expense.map(c=>'支出:'+c),...im.newCats.income.map(c=>'収入:'+c)];
-    prev=`<div class="card" style="background:var(--surface-2);margin:10px 0 0;padding:10px"><div><b>${im.items.length}件</b>を読み込めました。うち、すでにある同じ取引が<b>${im.dup}件</b>、新しく入るのは<b>${im.fresh.length}件</b>です。</div>${nc.length?`<div class="muted" style="margin-top:4px">新しいカテゴリを追加します: ${esc(nc.join('、'))}</div>`:''}${im.errors.length?`<div class="muted neg" style="margin-top:6px">読み込めなかった行が${im.errors.length}件あります(取り込まれません)。<br>${im.errors.slice(0,5).map(esc).join('<br>')}${im.errors.length>5?'<br>ほか'+(im.errors.length-5)+'件':''}</div>`:''}<div class="row" style="margin-top:10px">${im.items.length?`<button class="btn sm" data-act="imp-add">追加して取り込む(${im.fresh.length}件)</button><button class="btn ghost sm" data-act="imp-replace">取引を全部入れ替える</button>`:''}<button class="btn ghost sm" data-act="imp-cancel">やめる</button></div></div>`;
+    prev=`<div class="card" style="background:var(--surface-2);margin:10px 0 0;padding:10px">${im.label?`<div class="muted" style="margin-bottom:4px">「${esc(im.label)}」の形式として読み込みました${im.skipNote?'('+esc(im.skipNote)+')':''}</div>`:''}<div><b>${im.items.length}件</b>を読み込めました。うち、すでにある同じ取引が<b>${im.dup}件</b>、新しく入るのは<b>${im.fresh.length}件</b>です。</div>${nc.length?`<div class="muted" style="margin-top:4px">新しいカテゴリを追加します: ${esc(nc.join('、'))}</div>`:''}${im.errors.length?`<div class="muted neg" style="margin-top:6px">読み込めなかった行が${im.errors.length}件あります(取り込まれません)。<br>${im.errors.slice(0,5).map(esc).join('<br>')}${im.errors.length>5?'<br>ほか'+(im.errors.length-5)+'件':''}</div>`:''}<div class="row" style="margin-top:10px">${im.items.length?`<button class="btn sm" data-act="imp-add">追加して取り込む(${im.fresh.length}件)</button><button class="btn ghost sm" data-act="imp-replace">取引を全部入れ替える</button>`:''}<button class="btn ghost sm" data-act="imp-cancel">やめる</button></div></div>`;
   }
-  return `<div class="card"><h2>CSVの読み込み<small>「CSVで保存」「CSVをコピー」で作ったデータを戻せます</small></h2><label class="f">ファイルを選ぶ<input type="file" accept=".csv,.txt,text/csv,text/plain" data-impfile="1"></label><label class="f" style="margin-top:10px">またはコピーしたCSVを貼り付け<textarea data-ch="imptext" placeholder="日付,区分,カテゴリ,支払方法/入金先,移動元,移動先,金額,メモ">${esc(ui.impText||'')}</textarea></label><div style="margin-top:8px"><button class="btn ghost sm" data-act="imp-paste">貼り付けた内容を読み込む</button></div>${prev}<div class="muted" style="margin-top:8px">支払方法・口座の名前は、先に設定タブにあるものと同じ名前にしてください。名前がないと、その行は取り込まれません。「照合」のチェックはCSVに入らないので引き継がれません。</div></div>`;
+  return `<div class="card"><h2>CSVの読み込み<small>このアプリのCSVと、Money Forward ME・ZaimのCSVを読み込めます</small></h2><label class="f">ほかのアプリのデータを入れる先(支払方法・入金先)<select data-ch="impacc">${opt([['現金','現金'],...banks().map(b=>[b.name,b.name]),...wallets().map(w=>[w.name,w.name])],ui.impAcc||'現金')}</select></label><label class="f" style="margin-top:10px">ファイルを選ぶ<input type="file" accept=".csv,.txt,text/csv,text/plain" data-impfile="1"></label><label class="f" style="margin-top:10px">またはコピーしたCSVを貼り付け<textarea data-ch="imptext" placeholder="日付,区分,カテゴリ,支払方法/入金先,移動元,移動先,金額,メモ">${esc(ui.impText||'')}</textarea></label><div style="margin-top:8px"><button class="btn ghost sm" data-act="imp-paste">貼り付けた内容を読み込む</button></div>${prev}<div class="muted" style="margin-top:8px">支払方法・口座の名前は、先に設定タブにあるものと同じ名前にしてください。名前がないと、その行は取り込まれません。「照合」のチェックはCSVに入らないので引き継がれません。</div></div>`;
 }
 function downloadCsv(){
   const head=['日付','区分','カテゴリ','支払方法/入金先','移動元','移動先','金額','メモ'];
@@ -1285,14 +1502,16 @@ const A={
     mut(()=>{S.settings[l].splice(i,1);Object.keys(S.opening).forEach(k=>{delete S.opening[k][a.id]})})},
   'fx-add'(){const f=ui.fxForm,amt=num(f.amount),day=f.day.trim()===''?0:Math.round(num(f.day));
     if(!f.name.trim()){toast('名前を入力してください');return}
-    if(!(amt>=0)||(f.auto&&!(amt>0))){toast('金額を入力してください');return}
+    if(!(amt>=0)||(f.auto&&!f.varAmt&&!(amt>0))){toast('金額を入力してください');return}
     if(day!==0&&!(day>=1&&day<=31)){toast('日は1〜31で入力してください');return}
     if(f.auto&&!day){toast('自動入力には毎月の日が必要です');return}
     const o={id:'f'+uid(),name:f.name.trim(),amount:Math.round(amt),day,auto:!!f.auto,kind:f.kind,cat:f.cat,src:f.src};
+    if(o.auto&&f.varAmt)o.varAmt=true;
     if(!o.auto){o.kind='expense';o.cat='';o.src=''}
-    mut(()=>{S.fixed.push(o);ui.fxForm=null})},
+    mut(()=>{S.fixed.push(o);ui.fxForm=null;ui.kAddFix=false})},
   'fx-del'(el){mut(()=>{S.fixed=S.fixed.filter(f=>f.id!==el.dataset.id)})},
   'fx-apply'(el){const r=recs().find(x=>x.id===el.dataset.id);if(!r)return;mut(()=>applyRec(r,ui.ym));toast('入力しました')},
+  'fx-vapply'(el){const f=S.fixed.find(x=>x.id===el.dataset.id);if(!f)return;const inp=document.querySelector('[data-vamt="'+el.dataset.id+'"]'),a=num(inp?inp.value:'');if(!(a>0)){toast('今月の金額を入力してください');return}mut(()=>{f.amount=Math.round(a);applyRec(f,ui.ym)});toast('入力しました')},
   'fx-all'(){const done=S.recDone[ui.ym]||{},list=recs().filter(r=>!done[r.id]);mut(()=>list.forEach(r=>applyRec(r,ui.ym)));toast(list.length+'件を入力しました')},
   'cl-add'(){const n=$('#new-cl-n').value.trim(),pt=$('#new-cl-p').value.trim();if(!n){toast('電子マネー名を入力してください');return}if(wallets().some(w=>w.name===n)){toast('同じ名前があります');return}mut(()=>wallets().push({id:'w'+uid(),name:n,point:pt}))},
   'cl-del'(el){const i=Number(el.dataset.i),w=wallets()[i];if(!w)return;if(S.tx.some(x=>x.src===w.id||x.from===w.id||x.to===w.id)||(recs().some(r=>r.src===w.id)||S.quick.some(q=>q.src===w.id))){toast('取引または自動入力で使われているため削除できません');return}mut(()=>{wallets().splice(i,1);Object.keys(S.opening).forEach(k=>{delete S.opening[k][w.id]})})},
@@ -1305,11 +1524,27 @@ const A={
     if(!it)return;if(!(paid>0)||!(qty>0)){toast('価格と内容量を入れてください');return}
     mut(()=>{S.prices.push({id:'p'+uid(),itemId:it.id,date:todayStr(),store:(ck.store||'').trim().slice(0,30),price:Math.round(paid),qty:Math.round(qty*100)/100});ui.ck={paid:'',qty:'',store:ck.store||''}});toast('価格を記録しました')},
   'p-del'(el){mut(()=>{S.prices=S.prices.filter(x=>x.id!==el.dataset.id)})},
-  'i-open'(el){ui.itemOpen=ui.itemOpen===el.dataset.id?null:el.dataset.id;ui.ck={paid:'',qty:'',store:''};ui.bForm=null;render()},
+  'inc-fill'(el){const d=el.dataset;if(!ui.form||ui.form.kind!=='income')return;ui.form.cat=d.cat;ui.form.src=d.src;ui.form.amount=d.amt;ui.form.memo=d.memo;render()},
+  'inc-last'(el){if(ui.form)ui.form.amount=el.dataset.amt;render()},
+  'k-seg'(el){ui.keepSeg=el.dataset.id;render()},
+  'k-open'(el){const k=el.dataset.kind+':'+el.dataset.id;ui.kOpen=ui.kOpen===k?null:k;render()},
+  'k-addtoggle'(el){if(el.dataset.id==='fix')ui.kAddFix=!ui.kAddFix;else ui.kAddSub=!ui.kAddSub;render()},
+  'sub-add'(){const f=ui.kForm,name=(f.name||'').trim(),amt=num(f.amount),yr=f.cycle==='year';
+    const day=(f.day||'').trim()===''?1:Math.round(num(f.day)),mon=(f.month||'').trim()===''?1:Math.round(num(f.month));
+    if(!name){toast('名前を入力してください');return}
+    if(!(amt>0)){toast('金額を入力してください');return}
+    if(!(day>=1&&day<=31)||(yr&&!(mon>=1&&mon<=12))){toast('日付が正しくありません');return}
+    mut(()=>{S.subscr.push({id:'k'+uid(),name:name.slice(0,40),amount:Math.round(amt),cycle:yr?'year':'month',month:yr?mon:0,day,memo:(f.memo||'').trim().slice(0,200),paused:false,...(f.auto?{auto:true,cat:f.cat,src:f.src}:{})});if(f.auto)subSkipThisMonth(S.subscr[S.subscr.length-1]);ui.kForm=null;ui.kAddSub=false})},
+  'sub-tog'(el){const x=S.subscr.find(z=>z.id===el.dataset.id);if(x)mut(()=>{x.paused=!x.paused})},
+  'sub-del'(el){const x=S.subscr.find(z=>z.id===el.dataset.id);if(!x)return;ui.confirm={text:'「'+x.name+'」を削除しますか?',run:()=>mut(()=>{S.subscr=S.subscr.filter(z=>z.id!==x.id);ui.kOpen=null})};render()},
+  'i-photodel'(el){if(el.dataset.id==='new'){if(ui.iForm)ui.iForm.photo='';render();return}const x=S.items.find(z=>z.id===el.dataset.id);if(x)mut(()=>{delete x.photo})},
+  'i-tab'(el){ui.itemTab=el.dataset.id;render()},
+  'i-addtoggle'(){ui.iAdd=!ui.iAdd;render()},
+  'i-open'(el){ui.itemOpen=ui.itemOpen===el.dataset.id?null:el.dataset.id;ui.itemTab='check';ui.ck={paid:'',qty:'',store:''};ui.bForm=null;render()},
   'i-add'(){const f=ui.iForm,name=(f.name||'').trim(),t=(f.target||'').trim()===''?0:num(f.target),d=(f.days||'').trim()===''?0:num(f.days);
     if(!name){toast('商品名を入力してください');return}
     if(!(t>=0)||!(d>=0)){toast('数字が正しくありません');return}
-    const id='i'+uid();mut(()=>{S.items.push({id,name:name.slice(0,60),spec:(f.spec||'').trim().slice(0,40),store:(f.store||'').trim().slice(0,30),unit:IUNITS.includes(f.unit)?f.unit:'g',target:t,days:Math.round(d),regPrice:Math.max(0,Math.round(num(f.reg)||0)),cat:S.settings.expenseCats.includes('日用品')?'日用品':(S.settings.expenseCats[0]||'')});ui.iForm=null;ui.itemOpen=id;ui.bForm=null;ui.ck={paid:'',qty:'',store:''}})},
+    const id='i'+uid();mut(()=>{S.items.push({id,name:name.slice(0,60),spec:(f.spec||'').trim().slice(0,40),store:(f.store||'').trim().slice(0,30),unit:IUNITS.includes(f.unit)?f.unit:'g',target:t,days:Math.round(d),memo:(f.memo||'').trim().slice(0,200),...(f.photo?{photo:f.photo}:{}),regPrice:Math.max(0,Math.round(num(f.reg)||0)),cat:S.settings.expenseCats.includes('日用品')?'日用品':(S.settings.expenseCats[0]||'')});ui.iForm=null;ui.iAdd=false;ui.itemTab='check';ui.itemOpen=id;ui.bForm=null;ui.ck={paid:'',qty:'',store:''}})},
   'i-del'(el){const id=el.dataset.id;if(S.buys.some(b=>b.itemId===id)){toast('購入履歴があるため削除できません。先に履歴を消してください');return}mut(()=>{S.items=S.items.filter(x=>x.id!==id);S.prices=S.prices.filter(x=>x.itemId!==id);ui.itemOpen=null})},
   'b-add'(el){const it=S.items.find(x=>x.id===el.dataset.id),f=ui.bForm;if(!it||!f)return;
     const qty=num(f.qty),pt=(f.point||'').trim()===''?0:num(f.point),rate=(f.rate||'').trim()===''?null:num(f.rate);
@@ -1334,7 +1569,11 @@ const A={
   'bk-restore'(el){const b=allBk().find(x=>x.id===el.dataset.id);if(!b)return;
     let r;try{r=JSON.parse(b.json)}catch(e){toast('このバックアップは読み込めません');return}
     if(!r||r.v!==1||!Array.isArray(r.tx)){toast('このバックアップは読み込めません');return}
-    ui.confirm={text:bkTime(b.at)+' のバックアップ(取引'+r.tx.length+'件)に戻します。今の内容は「戻す前」として残るので、あとで元に戻せます。よろしいですか?',run:()=>{safeBk('戻す前');const rev=S.rev||0;mut(()=>{S=normalize(r);S.rev=rev})}};render()},
+    ui.confirm={text:bkTime(b.at)+' のバックアップ(取引'+r.tx.length+'件)に戻します。今の内容は「戻す前」として残るので、あとで元に戻せます。よろしいですか?',run:()=>{safeBk('戻す前');const rev=S.rev||0;mut(()=>{const ph={};S.items.forEach(i=>{if(i.photo)ph[i.id]=i.photo});S=normalize(r);S.items.forEach(i=>{if(!i.photo&&ph[i.id])i.photo=ph[i.id]});S.rev=rev})}};render()},
+  'f-open'(){const F=ui.f2=ui.f2||{cat:'',src:'',min:'',max:'',scope:'month',open:false};F.open=!F.open;render()},
+  'f-clear'(){ui.filter='all';ui.q='';ui.f2=Object.assign(ui.f2||{},{cat:'',src:'',min:'',max:'',scope:'month'});render()},
+  'mo-move'(el){const o=moOrder(),i=o.indexOf(el.dataset.id),j=i+Number(el.dataset.d);if(i<0||j<0||j>=o.length)return;[o[i],o[j]]=[o[j],o[i]];mut(()=>{S.settings.monthOrder=o})},
+  'mo-reset'(){mut(()=>{delete S.settings.monthOrder;delete S.settings.monthHide});toast('元の並びに戻しました')},
   'g-open'(el){ui.gOpen=ui.gOpen===el.dataset.id?null:el.dataset.id;ui.gAdd=null;render()},
   'g-add'(){const f=ui.gForm,name=(f.name||'').trim(),t=num(f.target),base=(f.base||'').trim()===''?0:num(f.base);
     if(!name){toast('目標の名前を入力してください');return}
@@ -1453,12 +1692,18 @@ const A={
   'imp-replace'(){const n=ui.imp.items.length;ui.confirm={text:'今ある取引をすべて消して、CSVの'+n+'件に入れ替えます。よろしいですか?',run:()=>{safeBk('CSV入れ替えの前');applyImport('replace')}};render()},
   'imp-cancel'(){ui.imp=null;render()},
   'sync-now'(){if(syncOn){doPush();toast('同期しています')}else toast('この環境では同期できません(この端末に保存しています)')},
-  ask(el){const w=el.dataset.what;ui.confirm=w==='clear-sample'?{text:'サンプルのデータをすべて消します。消すと、このボタンも表示されなくなります。取引、固定費、予算、よく使う取引、買い物リスト、定番品、貯金目標、使用量の記録がなくなり、まっさらな状態から使えます。カテゴリや口座の名前は残ります。よろしいですか?',run:()=>mut(()=>{S.tx=[];S.fixed=[];S.quick=[];S.budgets={};S.opening={};S.paid={};S.recDone={};S.memos={};S.readings=[];S.items=[];S.buys=[];S.prices=[];S.shop=[];S.goals=[];S.settings.sampleCleared=true;ui.form=defaultForm('expense');ui.gOpen=null;ui.itemOpen=null})}:w==='reset'?{text:'取引も設定もすべて初期状態に戻します。入力した内容は消えます。よろしいですか?',run:()=>mut(()=>{safeBk('初期化の前');const keep=S.rev;S=normalize(demo());S.samplePurged=true;S.rev=keep})}:{text:'取引をすべて削除します。設定は残ります。よろしいですか?',run:()=>mut(()=>{safeBk('全削除の前');S.tx=[];S.opening={};S.paid={}})};render()},
+  ask(el){const w=el.dataset.what;ui.confirm=w==='clear-sample'?{text:'サンプルのデータをすべて消します。消すと、このボタンも表示されなくなります。取引、固定費、予算、よく使う取引、買い物リスト、定番品、貯金目標、サブスク、使用量の記録がなくなり、まっさらな状態から使えます。カテゴリや口座の名前は残ります。よろしいですか?',run:()=>mut(()=>{S.tx=[];S.fixed=[];S.quick=[];S.budgets={};S.opening={};S.paid={};S.recDone={};S.memos={};S.readings=[];S.items=[];S.buys=[];S.prices=[];S.shop=[];S.goals=[];S.subscr=[];S.settings.sampleCleared=true;ui.form=defaultForm('expense');ui.gOpen=null;ui.itemOpen=null})}:w==='reset'?{text:'取引も設定もすべて初期状態に戻します。入力した内容は消えます。よろしいですか?',run:()=>mut(()=>{safeBk('初期化の前');const keep=S.rev;S=normalize(demo());S.samplePurged=true;S.rev=keep})}:{text:'取引をすべて削除します。設定は残ります。よろしいですか?',run:()=>mut(()=>{safeBk('全削除の前');S.tx=[];S.opening={};S.paid={}})};render()},
   yes(){const c=ui.confirm;ui.confirm=null;if(c)c.run();else render()},
   no(){ui.confirm=null;render()}
 };
 const C={
   filter(el){ui.filter=el.value;render()},
+  'mo-show'(el){mut(()=>{const m=S.settings.monthHide=S.settings.monthHide||{};if(el.checked)delete m[el.dataset.id];else m[el.dataset.id]=true})},
+  'f-cat'(el){ui.f2.cat=el.value;render()},
+  'f-src'(el){ui.f2.src=el.value;render()},
+  'f-min'(el){ui.f2.min=el.value.trim();render()},
+  'f-max'(el){ui.f2.max=el.value.trim();render()},
+  'f-scope'(el){ui.f2.scope=el.value;render()},
   q(el){ui.q=el.value;render();const n=document.querySelector('[data-ch=q]');if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length)}},
   memoq(el){ui.memoq=el.value;render();const n=document.querySelector('[data-ch=memoq]');if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length)}},
   monthmemo(el){S.memos[ui.ym]=el.value;commit()},
@@ -1469,6 +1714,7 @@ const C={
   startact(el){mut(()=>{if(el.value)S.settings.startAct=el.value;else delete S.settings.startAct})},
   showhelp(el){mut(()=>{S.settings.hideHelp=!el.checked})},
   imptext(el){ui.impText=el.value},
+  impacc(el){ui.impAcc=el.value;if(ui.impRaw){ui.imp=analyzeCsv(ui.impRaw)}render()},
   autorec(el){mut(()=>{S.settings.autoRec=el.checked})},
   'sh-chk'(el){const x=S.shop.find(z=>z.id===el.dataset.id);if(x)mut(()=>{x.done=el.checked})},
   'sh-name'(el){const x=S.shop.find(z=>z.id===el.dataset.id),v=el.value.trim();if(!x)return;if(!v){render();return}mut(()=>{x.name=v.slice(0,60)})},
@@ -1481,6 +1727,16 @@ const C={
   'bt-inc'(el){const x=ui.batch&&ui.batch.items[Number(el.dataset.i)];if(x){x.inc=el.checked;render()}},
   'bf-also'(el){ui.bForm.also=el.checked;render()},
   'i-name'(el){const x=S.items.find(z=>z.id===el.dataset.id),v=el.value.trim();if(!x)return;if(!v){render();return}mut(()=>{x.name=v.slice(0,60)})},
+  'sub-set'(el){const x=S.subscr.find(z=>z.id===el.dataset.id),k=el.dataset.k,v=el.value.trim();if(!x)return;
+    if(k==='name'){if(!v){render();return}mut(()=>{x.name=v.slice(0,40)})}
+    else if(k==='amount'){const n=num(v);if(!(n>0)){toast('金額が正しくありません');render();return}mut(()=>{x.amount=Math.round(n)})}
+    else if(k==='cycle'){mut(()=>{x.cycle=v==='year'?'year':'month';if(x.cycle==='year'&&!(x.month>=1))x.month=1})}
+    else if(k==='month'){const n=Math.round(num(v));if(!(n>=1&&n<=12)){toast('1〜12で入力してください');render();return}mut(()=>{x.month=n})}
+    else if(k==='day'){const n=Math.round(num(v));if(!(n>=1&&n<=31)){toast('1〜31で入力してください');render();return}mut(()=>{x.day=n})}
+    else if(k==='memo'){mut(()=>{x.memo=v.slice(0,200)})}
+    else if(k==='auto'){mut(()=>{x.auto=el.checked;if(x.auto){subAutoDefaults(x);subSkipThisMonth(x)}})}
+    else if(k==='cat'||k==='src'){mut(()=>{x[k]=el.value})}},
+  'i-memo'(el){const x=S.items.find(z=>z.id===el.dataset.id);if(x)mut(()=>{x.memo=el.value.trim().slice(0,200)})},
   'i-store'(el){const x=S.items.find(z=>z.id===el.dataset.id);if(x)mut(()=>{x.store=el.value.trim().slice(0,30)})},
   'i-spec'(el){const x=S.items.find(z=>z.id===el.dataset.id);if(x)mut(()=>{x.spec=el.value.trim().slice(0,40)})},
   'i-unit'(el){const x=S.items.find(z=>z.id===el.dataset.id);if(x&&IUNITS.includes(el.value)){const nv=el.value;if(itemBuys(x).length){ui.confirm={text:'単位を変えると、これまでの単価の意味が変わります。変えますか?',run:()=>mut(()=>{x.unit=nv})};render();return}mut(()=>{x.unit=nv})}},
@@ -1500,13 +1756,15 @@ const C={
   'q-amt'(el){const x=S.quick.find(q=>q.id===el.dataset.id),v=num(el.value);if(x)mut(()=>{x.amount=v>0?Math.round(v):0})},
   'xf-kind'(el){ui.fxForm.kind=el.value;ui.fxForm.cat='';ui.fxForm.src='';render()},
   'xf-auto'(el){ui.fxForm.auto=el.checked;render()},
+  'xf-var'(el){ui.fxForm.varAmt=el.checked;render()},
+  'fx-var'(el){const f=S.fixed.find(x=>x.id===el.dataset.id);if(f)mut(()=>{if(el.checked)f.varAmt=true;else delete f.varAmt})},
   'fx-name'(el){const f=S.fixed.find(x=>x.id===el.dataset.id),v=el.value.trim();if(f&&v)mut(()=>{f.name=v});else render()},
-  'fx-amt'(el){const f=S.fixed.find(x=>x.id===el.dataset.id),v=num(el.value);if(f&&v>=0&&!(f.auto&&v===0))mut(()=>{f.amount=Math.round(v)});else render()},
+  'fx-amt'(el){const f=S.fixed.find(x=>x.id===el.dataset.id),v=num(el.value);if(f&&v>=0&&!(f.auto&&!f.varAmt&&v===0))mut(()=>{f.amount=Math.round(v)});else render()},
   'fx-day'(el){const f=S.fixed.find(x=>x.id===el.dataset.id);if(!f)return;const raw=el.value.trim(),v=Math.round(num(raw));
     if(raw===''&&!f.auto)mut(()=>{f.day=0});else if(v>=1&&v<=31)mut(()=>{f.day=v});else render()},
   'fx-auto'(el){const f=S.fixed.find(x=>x.id===el.dataset.id);if(!f)return;
-    if(el.checked&&!(f.amount>0)){toast('先に金額を入力してください');render();return}
-    mut(()=>{f.auto=el.checked;if(f.auto){if(!f.day)f.day=1;if(!f.kind)f.kind='expense';const cl=(f.kind==='income'?S.settings.incomeCats:S.settings.expenseCats);if(!cl.includes(f.cat))f.cat=cl[0]||'';const sl=recSrcList(f.kind);if(!sl.includes(f.src))f.src=sl[0]||''}})},
+    if(el.checked&&!(f.amount>0)&&!f.varAmt){toast('先に金額を入力してください');render();return}
+    mut(()=>{f.auto=el.checked;if(!f.auto)delete f.varAmt;if(f.auto){if(!f.day)f.day=1;if(!f.kind)f.kind='expense';const cl=(f.kind==='income'?S.settings.incomeCats:S.settings.expenseCats);if(!cl.includes(f.cat))f.cat=cl[0]||'';const sl=recSrcList(f.kind);if(!sl.includes(f.src))f.src=sl[0]||''}})},
   'fx-kind'(el){const f=S.fixed.find(x=>x.id===el.dataset.id);if(f)mut(()=>{f.kind=el.value;f.cat=(f.kind==='income'?S.settings.incomeCats:S.settings.expenseCats)[0]||'';f.src=recSrcList(f.kind)[0]||''})},
   'fx-cat'(el){const f=S.fixed.find(x=>x.id===el.dataset.id);if(f)mut(()=>{f.cat=el.value})},
   'fx-src'(el){const f=S.fixed.find(x=>x.id===el.dataset.id);if(f)mut(()=>{f.src=el.value})},
@@ -1524,7 +1782,9 @@ app.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(el&&
 app.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.f&&e.target.tagName==='INPUT'){e.target.blur();submitForm()}});
 app.addEventListener('change',e=>{
   const t=e.target;
+  if(t.dataset.kf){ui.kForm[t.dataset.kf]=t.type==='checkbox'?t.checked:t.value;if(t.dataset.kf==='cycle'||t.dataset.kf==='auto')render();return}
   if(t.dataset.ocr){const fs=[...(t.files||[])];t.value='';if(fs.length>1)readReceipts(fs);else if(fs.length===1)readReceipt(fs[0]);return}
+  if(t.dataset.iphoto){const f0=t.files&&t.files[0],id=t.dataset.iphoto;t.value='';if(!f0)return;photoData(f0).then(d=>{if(id==='new'){ui.iForm=ui.iForm||{};ui.iForm.photo=d;render()}else{const x=S.items.find(z=>z.id===id);if(x)mut(()=>{x.photo=d})}}).catch(e=>toast('この写真は読み込めませんでした('+((e&&e.message)||'不明')+')。別の写真か、スクリーンショットで試してください'));return}
   if(t.dataset.gf){ui.gForm[t.dataset.gf]=t.value;if(t.dataset.gf==='link')render();return}
   if(t.dataset.ga){ui.gAdd[t.dataset.ga]=t.value;return}
   if(t.dataset.bt){const x=ui.batch&&ui.batch.items[Number(t.dataset.i)];if(x)x[t.dataset.bt]=t.value;return}
@@ -1547,7 +1807,7 @@ app.addEventListener('change',e=>{
   if(t.dataset.ch&&C[t.dataset.ch]&&!['q','memoq'].includes(t.dataset.ch))C[t.dataset.ch](t);
 });
 app.addEventListener('keydown',e=>{const t=e.target;if(e.key==='Enter'&&t.dataset&&t.dataset.sf&&!e.isComposing){e.preventDefault();ui.sForm[t.dataset.sf]=t.value;A['s-add']()}});
-app.addEventListener('input',e=>{const t=e.target;if(t.dataset.gf&&t.dataset.gf!=='link'){ui.gForm[t.dataset.gf]=t.value;return}
+app.addEventListener('input',e=>{const t=e.target;if(t.dataset.kf){ui.kForm[t.dataset.kf]=t.value;return}if(t.dataset.gf&&t.dataset.gf!=='link'){ui.gForm[t.dataset.gf]=t.value;return}
   if(t.dataset.ga){ui.gAdd[t.dataset.ga]=t.value;return}
   if(t.dataset.ck){ui.ck[t.dataset.ck]=t.value;const it=S.items.find(x=>x.id===ui.itemOpen),r=document.getElementById('ckres');if(it&&r)r.innerHTML=ckResult(it);return}
   if(t.dataset.cc){ui.calc[t.dataset.cc]=t.value;const r=document.getElementById('calcres');if(r)r.innerHTML=calcResult();return}
